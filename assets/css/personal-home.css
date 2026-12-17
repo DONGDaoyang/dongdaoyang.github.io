@@ -226,6 +226,87 @@ body :is(button, a):focus-visible {
   width: 100%;
   height: auto;
 }
+.print-settings {
+  width: min(100%, 440px);
+  margin: 0 auto 0.65rem;
+  font: 600 clamp(0.82rem, 2vw, 0.92rem)/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.setting-readout {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.45rem;
+}
+.setting-readout label,
+.setting-readout output {
+  margin: 0;
+  color: var(--personal-ink);
+}
+.setting-readout span {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--personal-muted);
+}
+.setting-readout #power-guide {
+  color: var(--personal-accent);
+}
+.setting-track {
+  position: relative;
+  height: 36px;
+  display: grid;
+  align-items: center;
+}
+.setting-track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--personal-line);
+}
+.power-track::before {
+  background: linear-gradient(
+    to right,
+    var(--personal-line) var(--low),
+    var(--personal-accent) var(--low) var(--high),
+    var(--personal-line) var(--high)
+  );
+}
+.setting-track input {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.setting-track input:focus-visible {
+  outline: 2px solid var(--personal-accent);
+  outline-offset: 1px;
+}
+.setting-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--personal-paper);
+  background: #ff9d43;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #cb6c1d;
+}
+.setting-track input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--personal-paper);
+  background: #ff9d43;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #cb6c1d;
+}
 .printer-controls {
   display: flex;
   align-items: center;

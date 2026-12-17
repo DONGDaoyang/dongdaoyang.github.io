@@ -26,10 +26,28 @@ nav: false
 <canvas width="480" height="336" role="img" aria-label="A flying raccoon uses its laser visor to build a metal lattice"></canvas>
 <svg class="visor-beam" viewBox="0 0 160 112" aria-hidden="true" fill="none" stroke-linecap="round">
 <defs><path id="beam-axis"/></defs>
-<use href="#beam-axis" stroke="#ff2442" stroke-opacity=".2" stroke-width="4"/>
-<use href="#beam-axis" stroke="#ff2431" stroke-width="1.8"/>
+<use href="#beam-axis" stroke="#ff2442" stroke-opacity=".2" stroke-width="8"/>
+<use href="#beam-axis" stroke="#ff2431" stroke-width="3.6"/>
 <use href="#beam-axis" stroke="#fff3cb" stroke-width=".65"/>
 </svg>
+</div>
+<div class="print-settings">
+<div class="setting-readout">
+<label for="laser-power">Laser power</label>
+<output for="laser-power" aria-live="off"></output>
+<span id="power-guide"></span>
+</div>
+<div class="setting-track power-track">
+<input type="range" id="laser-power" min="20" max="100" value="60" aria-describedby="power-guide">
+</div>
+<div class="setting-readout">
+<label for="flight-speed">Flight speed</label>
+<output for="flight-speed" aria-live="off"></output>
+<span id="scan-duration"></span>
+</div>
+<div class="setting-track">
+<input type="range" id="flight-speed" min="0.5" max="1.5" step="0.1" value="1" aria-describedby="scan-duration">
+</div>
 </div>
 <div class="printer-controls">
 <button type="button" class="print-action"><span>Start print</span></button>
