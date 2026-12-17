@@ -42,7 +42,7 @@ How far does the free end lift after cutting? At 0.5 mm from the left edge, Opt-
 
 </div>
 <section id="cantilever" aria-labelledby="case-title">
-<h3 id="case-title" class="personal-kicker">AM-Bench 2018-1 · IN625 · Laser powder bed fusion</h3>
+<h3 id="case-title" class="personal-kicker">AM-Bench 2018-1 · IN625 <span>·</span> Laser powder bed fusion</h3>
 <div class="case-figures">
 {% for fig in page.figures %}
 <figure>

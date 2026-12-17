@@ -18,7 +18,10 @@ nav_order: 1
 <div>
 {% for paper in group.items %}
 <article class="personal-paper">
-<h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+<h3>
+{% if paper.authors.first == 'Daoyang Dong' %}<canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First author" title="First author"></canvas>{% endif -%}
+{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}
+</h3>
 <p class="personal-authors">{% for author in paper.authors %}{% if author == 'Daoyang Dong' %}<strong>{{ author }}</strong>{% else %}<span>{{ author }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 {% if paper.kind == 'submitted' %}
 <p class="personal-venue"><em>Submitted manuscript</em> ({{ paper.year }}).</p>

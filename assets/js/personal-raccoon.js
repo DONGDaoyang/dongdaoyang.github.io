@@ -35,12 +35,12 @@
     v: "#398ee8",
     i: "#75dfff",
   };
-  function stamp(x, y, rows) {
+  function stamp(x, y, rows, target = ctx) {
     rows.forEach((row, j) => {
       for (let i = 0; i < row.length; i++) {
         if (row[i] !== ".") {
-          ctx.fillStyle = colors[row[i]];
-          ctx.fillRect(x + i, y + j, 1, 1);
+          target.fillStyle = colors[row[i]];
+          target.fillRect(x + i, y + j, 1, 1);
         }
       }
     });
@@ -86,6 +86,18 @@
     ".......nnbbllllbbnn......",
     "..........nnnnn..........",
   ];
+  const openEye = [".kkk.", "kwwkk", "kwkkk", "kaook", ".kkk."];
+  const smile = ["kwwkwwk", ".kkkkk.", "..ppp.."];
+  const raisedVisor = ["..ldddddddddddddddl..", ".bbnnnnnnnnnnnnnnnnb.", "dbppppprrrrrrrpppppbd", "abrrrrrooooooorrrrrba", ".nbbbbbbbbbbbbbbbbbn."];
+  // Reuse the pet's face without running an animation for each paper.
+  for (const badge of document.querySelectorAll(".first-author-raccoon")) {
+    const face = badge.getContext("2d");
+    if (!face) continue;
+    stamp(0, 0, head, face);
+    stamp(1, 4, raisedVisor, face);
+    for (const x of [5, 16]) stamp(x, 10, openEye, face);
+    stamp(9, 17, smile, face);
+  }
   const cape = [
     [
       "...................oorrr",
@@ -204,7 +216,7 @@
     } else if (cold) {
       stamp(6, headY + 15, ["iii...........iii", ".cc...........cc.", ".....wwkkkww.....", ".....wkwwwkw....."]);
     } else if (stage && !asleep) {
-      stamp(11, headY + 17, ["kwwkwwk", ".kkkkk.", "..ppp.."]);
+      stamp(11, headY + 17, smile);
     }
     if (flying) {
       stamp(3, 8, visor);
@@ -215,22 +227,12 @@
       const look = watching && !asleep ? (swinging || turning ? 1 : -1) : 0;
       for (const x of [7, 18]) {
         const wink = (x === 7 && cheer > 0.45) || (swinging && Math.abs(sinceHit) < 65);
-        const eye = hot
-          ? ["c....", ".wc..", "...ww", ".wc..", "c...."]
-          : cold
-            ? [".....", "..ccc", "cckkk", "kwkkk", ".kvik"]
-            : [".kkk.", "kwwkk", "kwkkk", "kaook", ".kkk."];
+        const eye = hot ? ["c....", ".wc..", "...ww", ".wc..", "c...."] : cold ? [".....", "..ccc", "cckkk", "kwkkk", ".kvik"] : openEye;
         if (x === 18 && (hot || cold)) eye.forEach((row, i) => (eye[i] = [...row].reverse().join("")));
         stamp(x + look, headY + 10, blink || wink ? [".....", "d...d", ".ccc."] : eye);
       }
       const visorY = asleep ? 4 : 4 + Math.round(4 * Math.max(0, 1 - elapsed / 370));
-      stamp(3, headY + visorY, [
-        "..ldddddddddddddddl..",
-        ".bbnnnnnnnnnnnnnnnnb.",
-        "dbppppprrrrrrrpppppbd",
-        "abrrrrrooooooorrrrrba",
-        ".nbbbbbbbbbbbbbbbbbn.",
-      ]);
+      stamp(3, headY + visorY, raisedVisor);
       if (turning) {
         stamp(5, 21, paw);
         stamp(18, 21, paw);
