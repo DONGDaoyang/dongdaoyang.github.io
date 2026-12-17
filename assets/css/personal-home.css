@@ -141,8 +141,8 @@ h2 {
   display: grid;
   align-items: center;
   grid-template-columns: 43% 55%;
-  gap: 2%;
-  padding: 3rem 0 4.5rem;
+  column-gap: 2%;
+  padding: 3rem 0 2rem;
 }
 .research-lead h1 {
   font: 400 min(8.25vw, 7rem)/1.08 var(--name);
@@ -376,7 +376,7 @@ body :is(button, a):focus-visible {
 .print-timeline {
   height: 2px;
   width: min(100%, 440px);
-  margin: 1.25rem auto 0.95rem;
+  margin: 1.25rem auto 0;
   background: var(--personal-line);
 }
 .print-timeline::after {
@@ -386,14 +386,19 @@ body :is(button, a):focus-visible {
   width: var(--progress, 0%);
   height: 100%;
 }
+/* Keep the bio and controls in the same row as the caption comes and goes. */
 .printer-label {
-  min-height: 3.15em;
+  grid-column: -2 / -1;
   margin: 0 auto;
   max-width: 440px;
+  text-align: center;
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--personal-muted);
   text-wrap: balance;
+}
+.printer-label:not(:empty) {
+  padding-top: 0.8rem;
 }
 .research-focus {
   padding: 2.25rem 0 3.75rem;
@@ -729,7 +734,8 @@ footer.sticky-bottom {
     gap: 1.75rem;
   }
   .research-opening {
-    padding: 2.3rem 0;
+    row-gap: 0;
+    padding: 2.3rem 0 1.5rem;
   }
   .research-news li {
     grid-template-columns: minmax(0, 1fr);
@@ -757,6 +763,7 @@ footer.sticky-bottom {
   .printer {
     max-width: 540px;
     justify-self: center;
+    margin-top: 1.75rem;
   }
   .research-questions article + article {
     border: 0;
@@ -807,7 +814,7 @@ footer.sticky-bottom {
     line-height: 1.6;
   }
   .print-timeline {
-    margin: 1rem auto 0.7rem;
+    margin-top: 1rem;
   }
   .printer-controls,
   .stages {
