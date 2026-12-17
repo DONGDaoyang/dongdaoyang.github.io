@@ -33,9 +33,11 @@ Personal content was checked on 6 November 2026 against:
 
 The animation in `assets/js/personal-printer.js` uses a projected unit-cell pattern from a planar specimen with a square central region and two solid end tabs. The script stores a small pixel mask, so the website does not need the original mesh.
 
-The [mechanical metamaterial paper](https://doi.org/10.1016/j.ijmecsci.2026.111832) provides context for the geometry. Laser melting, cooling, and the exaggerated springback that launches the ball are a schematic illustration of metal printing. They do not reproduce the paper’s fabrication process or measurements.
+The [mechanical metamaterial paper](https://doi.org/10.1016/j.ijmecsci.2026.111832) provides context for the geometry. The print starts halfway through the build. The raccoon’s visor focuses a beam on each printed layer. Cooling and springback are schematic, with the deflection exaggerated to bounce a table tennis ball. They do not reproduce the paper’s fabrication process or measurements.
 
 The Software page uses the AM-Bench 2018-1 cantilever figures from the RSHub archive in `assets/img/cases/cantilever/`, with the original PDFs in `assets/pdf/cases/cantilever/`. The uplift values are the first `post_cut_uz_mm` samples in `assets/data/cases/cantilever/warpage-{25,50}-layer.csv`. The personal portrait is excluded from the Jekyll build.
+
+The original pixel raccoon in `assets/js/personal-raccoon.js` moves above the print on the homepage and sits beside the name on the other pages. Clicking the raccoon puts it to sleep or wakes it. The printer controls pause motion, and reduced-motion mode uses static stages.
 
 The navbar and favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`. The name in the navbar and homepage heading uses `assets/fonts/personal/DaoyangPixel.ttf`, a custom pixel font limited to the letters in “Daoyang Dong”.
 

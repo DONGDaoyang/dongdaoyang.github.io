@@ -8,6 +8,7 @@ nav_order: 1
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/personal-home.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/personal-raccoon.js' | relative_url | bust_file_cache }}" defer></script>
 
 <div class="personal-publications">
 {% assign journals = site.data.personal_publications | where: 'kind', 'journal' %}

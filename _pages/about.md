@@ -6,6 +6,7 @@ nav: false
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/personal-home.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/personal-raccoon.js' | relative_url | bust_file_cache }}" defer></script>
 
 <div class="personal-home" markdown="1">
 
@@ -22,7 +23,13 @@ nav: false
 </div>
 <div class="printer" role="group" aria-label="Metal additive manufacturing demonstration" hidden>
 <div class="print-view">
-<canvas width="480" height="336" role="img" aria-label="Laser building a planar mechanical metamaterial"></canvas>
+<canvas width="480" height="336" role="img" aria-label="A flying raccoon uses its laser visor to build a metal lattice"></canvas>
+<svg class="visor-beam" viewBox="0 0 160 112" aria-hidden="true" fill="none" stroke-linecap="round">
+<defs><path id="beam-axis"/></defs>
+<use href="#beam-axis" stroke="#ff2442" stroke-opacity=".2" stroke-width="4"/>
+<use href="#beam-axis" stroke="#ff2431" stroke-width="1.8"/>
+<use href="#beam-axis" stroke="#fff3cb" stroke-width=".65"/>
+</svg>
 </div>
 <div class="printer-controls">
 <button type="button" class="print-action"><span>Start print</span></button>
@@ -42,8 +49,8 @@ nav: false
 <h2 id="research-focus-title">Research focus</h2>
 <div class="research-questions">
 <article><img src="{{ '/assets/img/personal/layers.svg' | relative_url }}" width="44" height="44" alt=""><h3>Metal additive manufacturing</h3><p>How do repeated heating and cooling cycles leave residual stress and change a printed part’s shape?</p></article>
-<article><img src="{{ '/assets/img/personal/mesh.svg' | relative_url }}" width="44" height="44" alt=""><h3>Differentiable simulation</h3><p>How can we use gradients from finite element simulations to calibrate inherent strain?</p></article>
-<article><img src="{{ '/assets/img/personal/scales.svg' | relative_url }}" width="44" height="44" alt=""><h3>Multiscale modeling</h3><p>How can local thermal and mechanical models help predict distortion across an entire part?</p></article>
+<article><img src="{{ '/assets/img/personal/chain.svg' | relative_url }}" width="44" height="44" alt=""><h3>Differentiable simulation</h3><p>How can we use gradients from finite element simulations to calibrate inherent strain?</p></article>
+<article><img src="{{ '/assets/img/personal/microscope.svg' | relative_url }}" width="44" height="44" alt=""><h3>Multiscale modeling</h3><p>How can local thermal and mechanical models help predict distortion across an entire part?</p></article>
 </div>
 </section>
 

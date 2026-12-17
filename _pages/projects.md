@@ -20,6 +20,7 @@ figures:
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/personal-home.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/personal-raccoon.js' | relative_url | bust_file_cache }}" defer></script>
 
 <article class="personal-project">
 <div markdown="1">

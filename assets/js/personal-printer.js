@@ -1,6 +1,6 @@
 (() => {
   const printer = document.querySelector(".printer");
-  const canvas = printer.querySelector("canvas");
+  const canvas = printer.querySelector('canvas[role="img"]');
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
@@ -16,8 +16,7 @@
     cutEnd = coolEnd + 700,
     dropStart = coolEnd,
     launchTime = cutEnd + 110,
-    catchTime = launchTime + 800,
-    end = catchTime + 1050;
+    end = launchTime + 1520;
   const keyframes = [0, meltEnd + 880, end];
   let time = keyframes[0],
     playing = false,
@@ -41,7 +40,6 @@
     o: "#f5722e",
     a: "#ffad48",
     y: "#ffda87",
-    u: "#3861a6",
     v: "#3aa1ff",
   };
   function rect(color, x, y, w = 1, h = 1) {
@@ -183,24 +181,40 @@
     }
   }
 
-  function laser(x, y) {
-    rect("#ff782622", x - 1, 14, 3, y - 14);
-    rect("o", x, 14, 1, y - 14);
-    rect("n", x - 4, 10, 9, 3);
-    rect("s", x - 3, 12, 7);
-    rect("b", x - 2, 13, 5);
-    rect("a", x - 1, 14, 3);
-    rect("w", x, y - 4, 1, 6);
+  const view = printer.querySelector(".print-view");
+  const raccoon = view.querySelector(".pixel-raccoon");
+  const beam = view.querySelector("#beam-axis");
+  function placeRaccoon(x, y, pose) {
+    if (pose !== "flight") beam.removeAttribute("d");
+    if (view.dataset.pose !== pose) view.dataset.pose = pose;
+    view.style.setProperty("--raccoon-x", (x / 160) * 100 + "%");
+    view.style.setProperty("--raccoon-y", (y / 112) * 100 + "%");
+  }
+
+  // The beam stays attached to the center of the visor, even as its
+  // target skips across a hole in the metal.
+  function scan(fraction, x, y) {
+    if (raccoon?.getAttribute("aria-pressed") === "true") {
+      placeRaccoon(11, y - 26, "perch");
+      return;
+    }
+    const dx = Math.round(left + 3 + 82 * fraction + 11 * Math.sin(Math.PI * fraction));
+    const dy = Math.round((y - top) * 0.3 + 1.3 * (1 + Math.sin(time / 210)));
+    placeRaccoon(dx, dy, "flight");
+    beam.setAttribute("d", `M${dx + 14} ${dy + 12}L${x + 0.5} ${y + 0.5}`);
+    rect("#ff3b1740", x - 4, y - 1, 9, 3);
+    rect("y", x - 3, y, 7);
     rect("w", x - 2, y, 5);
-    for (let i = 0; i < 16; i++) {
-      const t = (i * 0.618 + time / 580) % 1;
-      rect(t < 0.4 ? "y" : "o", x + Math.round(Math.sin(i * 4) * 14 * t), y + Math.round((-15 + 6 * Math.cos(i)) * t + 9 * t * t));
+    for (let i = 0; i < 13; i++) {
+      const t = (i * 0.618 + time / 480) % 1;
+      rect(t < 0.4 ? "y" : "o", x + Math.round(Math.sin(i * 4) * 12 * t), y + Math.round((-12 + 4 * Math.cos(i)) * t + 8 * t * t));
     }
   }
   function build() {
     const surface = Math.round(gauge * (1 - initialFraction) * (1 - clamp(time / meltEnd)));
     const row = rows[surface];
-    const x = row[Math.round((row.length - 1) * (0.5 + 0.5 * Math.sin(time / 126)))];
+    const fraction = 0.5 + 0.5 * Math.sin(Math.PI * 3.5 * clamp(time / meltEnd));
+    const x = row[Math.round((row.length - 1) * fraction)];
     const heat = 1 - clamp((time - meltEnd) / (coolEnd - meltEnd));
     ctx.save();
     ctx.translate(left, top);
@@ -220,7 +234,7 @@
     }
     rect("w", x - 6, surface, 13, 2);
     ctx.restore();
-    if (time < meltEnd) laser(left + Math.floor(x / scale), top + Math.floor(surface / scale));
+    if (time < meltEnd) scan(fraction, left + Math.floor(x / scale), top + Math.floor(surface / scale));
   }
 
   // Illustrative springback. The shape and slope match the fixed tabs
@@ -239,59 +253,30 @@
     }
     ctx.restore();
   }
-  // A single sprite keeps the flared handle and the blade joined at every angle.
-  const racket = [
-    ".........ssssssssss..............................",
-    ".....sssddddddbbbbbbsss..........................",
-    "...sdbbbbbbbnnnnnnnnnbbss.....................sa.",
-    ".sdbbbbnnnnnnnnnnnnnnnnnbssllllllsssssssssssssay.",
-    "sdbbnnnnnnnnnnnnnnnnnnnnnnbduuuuuuuuuuuuubbbaay.",
-    "bnnnnnnnnnnnnnnnnnnnnnnnnnnbdaaaaaaakkkkkkaaaayy.",
-    "ubkkkkkkkkkkkkkkkkkkkkkkkkkbduuuuuukyyyyykbbbaay.",
-    ".vvubkkkkkkkkkkkkkkkkkkkbuuvbbbbbbuukkkkkuubbbaay.",
-    "..avvvvvuuuuuuuuuuuuuuvvvvayyyyyyyaaaaaaaaaaaaay.",
-    "....raayvvvvvvvvvvvvvaaar.......................",
-    ".......rraaaaaaaaaaarr..........................",
-    "..........rrrrrrrr..............................",
-  ];
-  function paddle(x, y, angle) {
-    // Sample the rotated sprite at pixel centers. Rotating each pixel
-    // separately would introduce translucent seams around the grip.
-    const c = Math.cos(angle),
-      s = Math.sin(angle);
-    for (let dy = -17; dy <= 17; dy++) {
-      for (let dx = -17; dx <= 35; dx++) {
-        const col = Math.round(c * dx + s * dy) + 15;
-        const row = Math.round(c * dy - s * dx) + 5;
-        const color = racket[row]?.[col];
-        if (color && color !== ".") rect(color, x + dx, y + dy);
-      }
-    }
-  }
   function tableTennis() {
-    const enter = ease(clamp((time - launchTime - 40) / 475));
-    const reach = clamp((time - catchTime + 300) / 300);
-    const follow = clamp((time - catchTime) / 350);
-    const settle = ease(clamp((time - catchTime - 350) / 430));
-    const decel = 1 - (1 - follow) ** 3;
-    const px = Math.round(119 + 58 * (1 - enter) - 4 * Math.sin(reach * Math.PI) ** 2 + 4 * decel);
-    const py = Math.round(14 + 3 * (1 - enter) + 5 * (1 - reach) ** 2 + 2 * (reach ** 6 - 1) + 6 * decel - 2 * settle);
-    const angle = 0.12 * (1 - enter) - 0.22 * ease(reach) + 0.22 * ease(follow);
-    if (enter) paddle(px, py, angle);
-    let x = center,
-      y = top - 4 - deflection(Math.min(time, launchTime));
+    const restY = top - 4 - amplitude;
+    let y = top - 4 - deflection(time);
     if (time < launchTime) {
       const drop = clamp((time - dropStart) / 590);
       y = (y + 4) * drop ** 2 - 4;
-    } else if (time < catchTime) {
-      const t = (time - launchTime) / (catchTime - launchTime);
-      x += (119 - x) * t;
-      y += (10 - y) * t - 31 * t * (1 - t);
     } else {
-      x = px;
-      y = py - 4;
+      // Parabolic flights with successively lower rebounds.
+      let elapsed = time - launchTime;
+      y = restY;
+      for (const [duration, height, offset = 0] of [
+        [740, 11, amplitude - deflection(launchTime)],
+        [420, 3.5],
+        [240, 1.1],
+      ]) {
+        if (elapsed <= duration) {
+          const t = elapsed / duration;
+          y += offset * (1 - t) - 4 * height * t * (1 - t);
+          break;
+        }
+        elapsed -= duration;
+      }
     }
-    sprite(Math.round(x) - 3, Math.round(y) - 3, ["..lll..", ".cwwwc.", "lwwwwwl", "cwwwwwl", "lwwwwcl", ".lccls.", "..sss.."]);
+    sprite(center - 3, Math.round(y) - 3, ["..lll..", ".cwwwc.", "lwwwwwl", "cwwwwwl", "lwwwwcl", ".lccls.", "..sss.."]);
   }
   function draw() {
     ctx.clearRect(0, 0, 160, 112);
@@ -300,23 +285,27 @@
       releasedSample();
       if (time > dropStart) tableTennis();
     }
+    if (time >= meltEnd) {
+      const landing = ease(clamp((time - meltEnd) / 600));
+      placeRaccoon(29 - 18 * landing, landing, "perch");
+    }
     supports(ease(clamp((time - coolEnd) / (cutEnd - coolEnd))));
     bed();
     printer.style.setProperty("--progress", (100 * time) / end + "%");
     const stage = time < meltEnd ? 0 : time < coolEnd ? 1 : 2;
     const labels = [
-      "A laser melts metal powder layer by layer to build the repeating cells of a mechanical metamaterial.",
+      "The raccoon’s visor focuses a laser on the metal powder, melting one layer at a time.",
       "The supports restrict shrinkage as the metal cools, leaving residual stress in the print.",
-      "Removing supports redistributes residual stress. The bend is exaggerated to launch the ball.",
+      "Removing supports redistributes residual stress. The bend is exaggerated to bounce the ball.",
     ];
     if (status.textContent !== labels[stage]) {
       status.textContent = labels[stage];
       canvas.setAttribute(
         "aria-label",
         [
-          "Laser printing a planar mechanical metamaterial",
+          "A flying raccoon uses its laser visor to build a metal lattice",
           "The metal lattice cools on temporary supports",
-          "The center of the lattice bends up after support removal, launching a table tennis ball onto a black paddle with blue sponge and a DHS 301X grip",
+          "The lattice springs up and bounces a table tennis ball, which settles in the center",
         ][stage]
       );
       stages.forEach((button, i) => button.setAttribute("aria-pressed", i === stage));
@@ -327,6 +316,7 @@
     const title = reducedMotion.matches ? next : playing ? "Pause" : paused ? "Resume" : time === end ? "Replay" : "Start print";
     action.querySelector("span").textContent = title;
     action.classList.toggle("is-running", playing);
+    view.classList.toggle("is-paused", paused);
     draw();
   }
 
@@ -356,6 +346,7 @@
       cancelAnimationFrame(frame);
       paused = true;
     } else {
+      if (raccoon?.getAttribute("aria-pressed") === "true") raccoon.click();
       if (!paused) time = 0;
       paused = false;
       start = performance.now() - time;
@@ -363,6 +354,10 @@
     }
     playing = !playing;
     updateControls();
+  });
+  view.addEventListener("raccoonchange", () => {
+    if (playing && raccoon.getAttribute("aria-pressed") === "true") action.click();
+    else draw();
   });
   reducedMotion.addEventListener("change", () => inspect(0));
   printer.hidden = false;
