@@ -19,7 +19,7 @@ figures:
 <article class="personal-project">
 <div>
 <h2><a href="https://github.com/CMSL-HKUST/Opt-IS" aria-label="Opt-IS on GitHub">Opt-IS <span aria-hidden="true">↗</span></a></h2>
-<p>Predicts residual stress and distortion in 3D-printed metal parts.</p>
+<p>Predicts residual stress and distortion in 3D‑printed metal parts.</p>
 </div>
 <div class="case-figures" id="cantilever">
 {% for fig in page.figures %}
@@ -30,3 +30,8 @@ figures:
 {% endfor %}
 </div>
 </article>
+
+<aside class="software-resource" aria-label="Related research resource">
+<a href="https://rshub-am.github.io/" aria-label="RSHub — Residual Stress Hub">RSHub ↗</a>
+<p>Open datasets and benchmarks for validating residual stress simulations.</p>
+</aside>

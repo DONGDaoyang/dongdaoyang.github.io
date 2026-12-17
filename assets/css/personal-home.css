@@ -524,11 +524,29 @@ body :is(button, a):focus-visible {
   font-size: 3.6rem;
 }
 
-.personal-project {
+.personal-project,
+.software-resource {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 2.5rem;
   margin: 2.4rem 0;
+}
+.software-resource {
+  padding-top: 2rem;
+  border-top: 1px solid var(--personal-line);
+  align-items: baseline;
+}
+.software-resource a {
+  justify-self: start;
+  font: 600 1.65rem/1.25 var(--display);
+  color: var(--personal-accent);
+}
+.software-resource p {
+  margin: 0;
+  font-size: 1.26rem;
+  line-height: 1.5;
+  color: var(--personal-muted);
+  text-wrap: pretty;
 }
 .personal-project h2 {
   font-size: 3.675rem;
@@ -580,7 +598,8 @@ body :is(button, a):focus-visible {
   line-height: 1.35;
 }
 @media (max-width: 960px) {
-  .personal-project {
+  .personal-project,
+  .software-resource {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }

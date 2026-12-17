@@ -19,7 +19,7 @@ The site lists journal articles from the HKUST period from 2025 onward and the f
 
 ## Project scope
 
-Show only software personally developed or maintained by Daoyang Dong. Coauthorship of a paper does not imply authorship of its code. Do not list Residual Stress Hub as a personal project or add links or redirects to it from this personal website.
+Show only software personally developed or maintained by Daoyang Dong. Coauthorship of a paper does not imply authorship of its code. The Software page links to [RSHub](https://rshub-am.github.io/) below the Opt-IS figures as an external resource for open datasets and validation benchmarks.
 
 ## Sources
 
