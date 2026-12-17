@@ -90,12 +90,17 @@
   const smile = ["kwwkwwk", ".kkkkk.", "..ppp.."];
   const raisedVisor = ["..ldddddddddddddddl..", ".bbnnnnnnnnnnnnnnnnb.", "dbppppprrrrrrrpppppbd", "abrrrrrooooooorrrrrba", ".nbbbbbbbbbbbbbbbbbn."];
   // Reuse the pet's face without running an animation for each paper.
-  for (const badge of document.querySelectorAll(".first-author-raccoon")) {
+  const bandana = ["bblllllllllllllbb", "ndccwwwwwwwwwccdn", ".nbdddcccccdddbn.", "...nbddlccldbn...", ".....nnbdbnn.....", ".......nnn......."];
+  const winkEye = [".....", "...cc", ".www.", "cc...", "....."];
+  for (const badge of document.querySelectorAll(".first-author-raccoon, .coauthor-raccoon")) {
     const face = badge.getContext("2d");
     if (!face) continue;
+    const coauthor = badge.classList.contains("coauthor-raccoon");
+    if (coauthor) stamp(4, 18, bandana, face);
     stamp(0, 0, head, face);
-    stamp(1, 4, raisedVisor, face);
-    for (const x of [5, 16]) stamp(x, 10, openEye, face);
+    if (!coauthor) stamp(1, 4, raisedVisor, face);
+    stamp(5, 10, openEye, face);
+    stamp(16, 10, coauthor ? winkEye : openEye, face);
     stamp(9, 17, smile, face);
   }
   const cape = [
