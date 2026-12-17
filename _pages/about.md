@@ -13,7 +13,7 @@ nav: false
 <section class="research-opening" aria-labelledby="research-title">
 <div class="research-lead">
 <h1 id="research-title">Daoyang <span>Dong</span></h1>
-<p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST</a></p>
+<p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST<img src="{{ '/assets/img/personal/red-bird.svg' | relative_url }}" width="20" height="34" alt=""></a></p>
 <p class="research-summary">I use <strong>computational mechanics</strong> to study and design materials and structures. My interests span mechanical metamaterials, thin-walled structures and additive manufacturing.</p>
 <nav class="personal-links" aria-label="Contact and research profiles">
 <a href="mailto:ddongac@connect.ust.hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>
