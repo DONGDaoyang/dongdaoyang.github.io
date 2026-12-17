@@ -22,7 +22,7 @@ nav_order: 1
 {% if paper.authors.first == 'Daoyang Dong' %}
 <canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First author" title="First author"></canvas>
 {%- elsif paper.authors contains 'Daoyang Dong' %}
-<canvas class="coauthor-raccoon" width="25" height="24" role="img" aria-label="Co-author" title="Co-author"></canvas>
+<canvas class="coauthor-raccoon" width="25" height="21" role="img" aria-label="Co-author" title="Co-author"></canvas>
 {%- endif -%}
 {% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}
 </h3>

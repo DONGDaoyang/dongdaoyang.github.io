@@ -1,5 +1,4 @@
-// The raccoon flies over the build on Research and rests beside the
-// site name on Publications and Software.
+// Page-specific poses share the same face, palette and sleep control.
 (() => {
   const stage = document.querySelector(".print-view");
   const toggle = document.querySelector("#navbar [data-nav-toggle]");
@@ -9,7 +8,7 @@
   pet.type = "button";
   const art = document.createElement("canvas");
   art.width = 48;
-  art.height = 26;
+  art.height = stage ? 26 : 32;
   art.setAttribute("aria-hidden", "true");
   const ctx = art.getContext("2d");
   if (!ctx) return;
@@ -89,20 +88,6 @@
   const openEye = [".kkk.", "kwwkk", "kwkkk", "kaook", ".kkk."];
   const smile = ["kwwkwwk", ".kkkkk.", "..ppp.."];
   const raisedVisor = ["..ldddddddddddddddl..", ".bbnnnnnnnnnnnnnnnnb.", "dbppppprrrrrrrpppppbd", "abrrrrrooooooorrrrrba", ".nbbbbbbbbbbbbbbbbbn."];
-  // Reuse the pet's face without running an animation for each paper.
-  const bandana = ["bblllllllllllllbb", "ndccwwwwwwwwwccdn", ".nbdddcccccdddbn.", "...nbddlccldbn...", ".....nnbdbnn.....", ".......nnn......."];
-  const winkEye = [".....", "...cc", ".www.", "cc...", "....."];
-  for (const badge of document.querySelectorAll(".first-author-raccoon, .coauthor-raccoon")) {
-    const face = badge.getContext("2d");
-    if (!face) continue;
-    const coauthor = badge.classList.contains("coauthor-raccoon");
-    if (coauthor) stamp(4, 18, bandana, face);
-    stamp(0, 0, head, face);
-    if (!coauthor) stamp(1, 4, raisedVisor, face);
-    stamp(5, 10, openEye, face);
-    stamp(16, 10, coauthor ? winkEye : openEye, face);
-    stamp(9, 17, smile, face);
-  }
   const cape = [
     [
       "...................oorrr",
@@ -133,7 +118,138 @@
     ".nbppppppppppppppppbn.",
     "..dbbbbbbnnnnbbbbbbd..",
   ];
+  // A lowered color visor indicates first billing. For other names,
+  // use the previous raised-visor portrait with a grayscale filter.
+  for (const badge of document.querySelectorAll(".first-author-raccoon, .coauthor-raccoon")) {
+    const face = badge.getContext("2d");
+    if (!face) continue;
+    stamp(0, 0, head, face);
+    if (badge.classList.contains("coauthor-raccoon")) {
+      stamp(1, 4, raisedVisor, face);
+      for (const x of [5, 16]) stamp(x, 10, openEye, face);
+    } else {
+      stamp(1, 8, visor, face);
+    }
+    stamp(9, 17, smile, face);
+  }
   const paw = ["..bbbn.", ".bdllbn", "nbdddbn", "knbbbnk", ".knnnk."];
+  const atKeyboard = Boolean(document.querySelector(".personal-project"));
+  const closedEye = [".....", "d...d", ".ccc."];
+  function navFace(x, y, blink, lookX, lookY) {
+    stamp(x, y, head);
+    for (const offset of [5, 16]) stamp(x + offset + lookX, y + 10 + lookY, blink ? closedEye : openEye);
+    stamp(x + 9, y + 17, smile);
+  }
+
+  // A low serving stance, with the tail raised as a counterweight.
+  function serve(step, asleep, blink) {
+    const phase = asleep ? 0 : Math.max(0, 1 - Math.abs((step % 26) - 7) / 6);
+    const toss = phase * (2 - phase);
+    const lift = Math.round(toss * 2);
+    stamp(34, 1 + (asleep ? 4 : Math.round(Math.sin(step / 3))), [
+      "...nnnnnn...",
+      "..nbbbdbbn..",
+      ".nnbbbbbnnn.",
+      ".nnnnnnnnnn.",
+      ".clddddddln.",
+      ".wcllllllcn.",
+      ".lcccccccln.",
+      ".nbbbbbbbbn.",
+      ".nnnnnnnnnn.",
+      ".knnnnnnnnk.",
+      "..lccccccln.",
+      "..clllllcln.",
+      "..dllddddlb.",
+      "..nbbbbbbbn.",
+      "..knnnnnnnk.",
+      ".knnnnnnnnk.",
+      ".blllllllbk.",
+      "dccccllldbk.",
+      "clllllddbk..",
+      "lddddbbbnk..",
+      "bbbbnnnnk...",
+      "nnnnnnkk....",
+    ]);
+    stamp(22, 16, [
+      "...nnnnnnnnnnnnn...",
+      ".nbbbbbbbbbddddnn..",
+      "nbddddddddllddddbn.",
+      "ndlllllllddddddddbn",
+      "bdcccccccllllddddbn",
+      "bcllllllllllddddbbn",
+      "nddddddddddddbbbbbn",
+      "nbbbbbbbbbbnnnnnbnk",
+      "knnnnnnnbnnnddddbnk",
+      ".knnnnbnnnbblllldnk",
+      "..kkkkknnbbdddddbnk",
+      ".......knnnnnnnnnk.",
+    ]);
+    stamp(5, 23 - lift, ["....bbddddddddddbn", "..bdllllllllllldbn", "nbdddddddddddddbnk", "knbbbbbbbbbbbbnnk.", ".knnnnnnnnnnnkk..."]);
+    navFace(10, (asleep ? 8 : 6) - lift, blink, -1, -Math.round(toss));
+    stamp(11, (asleep ? 12 : 10) - lift, [
+      "..orrrrrrrrrrrrrrrroo..",
+      ".rrssssssssssssssssrrr.",
+      "prroooooooooooooooorrpp",
+      ".ppprrrrrrrrrrrrrrrppp.",
+    ]);
+    stamp(1, 23 - lift, paw);
+    stamp(23, 26, paw);
+    stamp(1, 16 - lift - Math.round(12 * toss), ["..ddd..", ".dwwwd.", "dwwwwwd", "dwwwccd", "dwwccld", ".dllld.", "..ddd.."]);
+  }
+
+  // Seated behind a laptop, alternating paws and glancing at the screen.
+  function typeAtLaptop(step, asleep, blink) {
+    const typing = !asleep && step % 24 < 17;
+    const nod = asleep ? 3 : typing ? Math.floor(step / 4) % 2 : 0;
+    stamp(24, 16 + (asleep ? 1 : Math.round(Math.sin(step / 4))), tail);
+    stamp(9, 16, [
+      "...nnnnnnnnnnnnnnnnn...",
+      "..nbdddddddddddddddbn..",
+      ".nbddlllllllllllllddbn.",
+      "nbddllllcccccccllllddbn",
+      "nbddllcccwwwwwcccllddbn",
+      "nbdllccwwwwwwwwwcclddbn",
+      "nbdddccwwwwwwwwwccdddbn",
+      "nbbbbllccwwwwwccllbbbbn",
+      "knbbbdlllcccccllldbbbnk",
+      "knnnbbbdddddddddbbbnnnk",
+      ".knnnnbbbbbbbbbbbnnnnk.",
+      "..kkkkknnnnnnnnnkkkkk..",
+    ]);
+    navFace(7, nod, blink, typing ? 1 : 0, typing ? 1 : 0);
+    stamp(6, 8 + nod, [
+      "vvv.....................vvv",
+      "viv.....................viv",
+      "biv.....................vib",
+      "biv.....................vib",
+      "bvv.....................vvb",
+      ".bb.....................bb.",
+    ]);
+    stamp(6, 26, [
+      "..llllllllllllllllllllllllllllll..",
+      ".cvccvccvccvccvccvccvccvccvccvccl.",
+      "lccccccccccccccccccccccccccccccccl",
+      "dbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbd",
+      ".nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.",
+    ]);
+    stamp(10, 23 - (typing && step % 2 ? 2 : 0), paw);
+    stamp(18, 23 - (typing && !(step % 2) ? 2 : 0), paw);
+    stamp(24, 17, [
+      "....llllllllllllllll.",
+      "...lccccccccccccccccl",
+      "...lbddddddddddddddbl",
+      "...lbddddddddddddddbl",
+      "..lbddddddddddddddbl.",
+      "..lbdddddiidddddddbl.",
+      "..lbddddiwwiddddddbl.",
+      ".lbddddddiiddddddbl..",
+      ".lbddddddddddddddbl..",
+      ".lbddddddddddddddbl..",
+      "lbddddddddddddddbl...",
+      "lbbbbbbbbbbbbbbbbl...",
+      "nnnnnnnnnnnnnnnnnn...",
+    ]);
+  }
   // Drive the timed gestures from the print clock, keeping idle animation
   // independent so the raccoon can blink before the visitor starts printing.
   let pose = "perch",
@@ -145,20 +261,26 @@
   }
   function draw(step) {
     const asleep = pet.getAttribute("aria-pressed") === "true";
+    ctx.clearRect(0, 0, art.width, art.height);
+    const blink = asleep || step % 37 === 32;
+    if (!stage) {
+      if (atKeyboard) typeAtLaptop(step, asleep, blink);
+      else serve(step, asleep, blink);
+      return;
+    }
     const hot = !asleep && mode === "high";
     const cold = !asleep && mode === "low";
     const flying = pose === "flight" && !asleep;
     const swinging = pose === "swing" && !asleep;
     const turning = pose === "turn" && !asleep;
     const watching = sinceHit > -1350 && sinceHit < 650;
-    const blink = asleep || (!watching && step % 37 === 32);
+
     const sway = asleep ? 0 : Math.round(Math.sin(step * 0.45));
     const wave = asleep ? 0 : pulse(elapsed - 910, 1080);
     const landing = pulse(elapsed - 480, 310) + pulse(sinceHit - 400, 225);
     const windup = pulse(sinceHit + 365, 300);
     const cheer = asleep ? 0 : pulse(sinceHit - 515, 475);
     const earLift = stage && !asleep ? Math.round(2 * pulse(sinceHit + 1250, 520)) : 0;
-    ctx.clearRect(0, 0, art.width, art.height);
     ctx.save();
     if (stage && !flying && !swinging && !turning) {
       ctx.translate(art.width, 0);
@@ -234,7 +356,7 @@
         const wink = (x === 7 && cheer > 0.45) || (swinging && Math.abs(sinceHit) < 65);
         const eye = hot ? ["c....", ".wc..", "...ww", ".wc..", "c...."] : cold ? [".....", "..ccc", "cckkk", "kwkkk", ".kvik"] : openEye;
         if (x === 18 && (hot || cold)) eye.forEach((row, i) => (eye[i] = [...row].reverse().join("")));
-        stamp(x + look, headY + 10, blink || wink ? [".....", "d...d", ".ccc."] : eye);
+        stamp(x + look, headY + 10, asleep || (blink && !watching) || wink ? closedEye : eye);
       }
       const visorY = asleep ? 4 : 4 + Math.round(4 * Math.max(0, 1 - elapsed / 370));
       stamp(3, headY + visorY, raisedVisor);

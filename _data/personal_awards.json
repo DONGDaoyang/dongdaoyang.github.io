@@ -1,0 +1,11 @@
+[
+  {
+    "event": "NIST AM-Bench 2025",
+    "url": "https://www.nist.gov/ambench/am-bench-2025-challenge-submissions-and-awards",
+    "team": ["Daoyang Dong", "Shuheng Liao", "Tianju Xue"],
+    "results": [
+      { "place": "1st place", "category": "Baseplate deflection prediction" },
+      { "place": "2nd place", "category": "Residual elastic strain prediction" }
+    ]
+  }
+]

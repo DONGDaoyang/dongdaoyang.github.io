@@ -5,6 +5,7 @@ The personal homepage is published at <https://dongdaoyang.github.io/>.
 ## Editing
 
 - `_pages/about.md`: research homepage with a metal metamaterial printing animation, research questions, and selected publications.
+- `_data/personal_awards.json`: homepage awards below the printer. Keep team members in the order shown in the official results.
 - `_pages/profile.md`: redirect from the old `/about/` address to the research homepage.
 - `_pages/publications.md` and `_data/personal_publications.json`: publications, ordered by year. Set `selected: true` to feature a paper on the homepage.
 - `_pages/projects.md`: research software and resources.
@@ -26,7 +27,8 @@ Personal content was checked on 6 November 2026 against:
 
 - [Archived personal biography](archive/personal-bio.md): degree completion years and the February 2025 CMSL Lab start date.
 - [HKUST group profile](https://cetxue.people.ust.hk/team-members): affiliation, education, fellowship, and institutional email.
-- [HKUST AM-Bench award record](https://researchportal.hkust.edu.hk/en/prizes/am-bench-2025-challenge/): team members, challenge identifiers, and placements.
+- [NIST AM-Bench results](https://www.nist.gov/ambench/am-bench-2025-challenge-submissions-and-awards) and [HKUST award record](https://researchportal.hkust.edu.hk/en/prizes/am-bench-2025-challenge/): team members, challenge identifiers, and placements.
+- [Xie et al. in npj Computational Materials](https://doi.org/10.1038/s41524-026-02328-y) lists the authors of the disordered metamaterials paper.
 - [ORCID](https://orcid.org/0009-0002-8854-9964): research identifier, cross-checked against the public name and publication record.
 - Crossref's DOI records: journal publication titles, complete author lists, volumes, article numbers, and publication years. Use the `url` field of each publication to inspect its source. Publication years follow the journal issue year where available.
 - [Opt-IS](https://github.com/CMSL-HKUST/Opt-IS): project description and the repository contribution history for DONGDaoyang.
@@ -41,9 +43,13 @@ Below the band, missing struts connect adjacent openings. Above it, sparks fly f
 
 The Software page uses the AM-Bench 2018-1 cantilever figures from the RSHub archive in `assets/img/cases/cantilever/`, with the original PDFs in `assets/pdf/cases/cantilever/`. The uplift values are the first `post_cut_uz_mm` samples in `assets/data/cases/cantilever/warpage-{25,50}-layer.csv`. The personal portrait is excluded from the Jekyll build.
 
-The original pixel raccoon in `assets/js/personal-raccoon.js` moves above the print on the homepage and sits beside the name on the other pages. Clicking the raccoon puts it to sleep or wakes it. The printer controls pause motion, and reduced-motion mode uses static stages.
+The pixel raccoon in `assets/js/personal-raccoon.js` flies above the print on Research, tosses a table tennis ball on Publications and types at a laptop on Software. Clicking the raccoon puts it to sleep or wakes it. Reduced-motion mode uses static poses and print stages.
 
-The navbar and favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`. The name in the navbar and homepage heading uses `assets/fonts/personal/DaoyangPixel.ttf`, a custom pixel font limited to the letters in “Daoyang Dong”.
+For publications and awards, a color portrait with the visor down marks Daoyang Dong as the first name in the author or team list. A grayscale portrait with the visor up marks other positions. The team order and the competition placement are independent.
+
+Jekyll renders one gold star on the cowboy hat for every record in `_data/personal_publications.json` with Daoyang Dong listed first, including submitted manuscripts. Awards and the homepage selection flag do not affect the count.
+
+The Research navbar and the site favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`. Publications uses `dd-player.svg` and Software uses `dd-keyboard.svg` in the same directory. The name in the navbar and homepage heading uses `assets/fonts/personal/DaoyangPixel.ttf`, a custom pixel font limited to the letters in “Daoyang Dong”.
 
 DM Sans is self-hosted from the [Google Fonts repository](https://github.com/google/fonts), under `ofl/dmsans`. Its SIL Open Font License file is retained beside the font in `assets/fonts/personal/`. No Google Fonts network request is needed.
 

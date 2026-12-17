@@ -63,6 +63,29 @@ nav: false
 <script src="{{ '/assets/js/personal-printer.js' | relative_url | bust_file_cache }}" defer></script>
 </section>
 
+{% for award in site.data.personal_awards %}
+
+<section class="research-awards" aria-labelledby="award-{{ forloop.index }}">
+<div>
+<h2 id="award-{{ forloop.index }}"><a href="{{ award.url }}">{{ award.event | escape }} ↗</a></h2>
+<p>{% for member in award.team %}<span>{{ member | escape }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+</div>
+{% for result in award.results %}
+<div class="award-result">
+<h3>
+{% if award.team.first == 'Daoyang Dong' %}
+<canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First listed on the team" title="First listed on the team"></canvas>
+{%- elsif award.team contains 'Daoyang Dong' %}
+<canvas class="coauthor-raccoon" width="25" height="21" role="img" aria-label="Team member" title="Team member"></canvas>
+{%- endif -%}
+{{ result.place | escape }}
+</h3>
+<p>{{ result.category | escape }}</p>
+</div>
+{% endfor %}
+</section>
+{% endfor %}
+
 <section class="research-focus" aria-labelledby="research-focus-title">
 <h2 id="research-focus-title">Research focus</h2>
 <div class="research-questions">
@@ -83,7 +106,7 @@ nav: false
 {% if paper.authors.first == 'Daoyang Dong' %}
 <canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First author" title="First author"></canvas>
 {%- elsif paper.authors contains 'Daoyang Dong' %}
-<canvas class="coauthor-raccoon" width="25" height="24" role="img" aria-label="Co-author" title="Co-author"></canvas>
+<canvas class="coauthor-raccoon" width="25" height="21" role="img" aria-label="Co-author" title="Co-author"></canvas>
 {%- endif -%}
 {% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}
 </h3>
