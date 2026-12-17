@@ -1,5 +1,12 @@
 [
   {
+    "title": "Optimization-based inherent strain method for residual stress prediction in metal additive manufacturing",
+    "authors": ["Daoyang Dong", "Weipeng Xu", "Ran Ma", "Shuheng Liao", "Tianju Xue"],
+    "year": 2026,
+    "kind": "submitted",
+    "selected": true
+  },
+  {
     "title": "A planar orthotropic mechanical metamaterial with isotropic deviatoric elasticity",
     "authors": ["Guangjin Mou", "Daoyang Dong", "Jun Chen", "Shenghan Zhang", "Shishuo Liu", "Yanglong Lu", "Nicolas Auffray", "Tianju Xue"],
     "journal": "International Journal of Mechanical Sciences",

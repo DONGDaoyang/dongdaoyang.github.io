@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Publications
-description: Published journal articles from my HKUST research, from 2025 onward. My name is highlighted in the author lists.
+description: Manuscripts and journal articles from my research at HKUST.
 permalink: /publications/
 nav: true
 nav_order: 1
@@ -11,18 +11,21 @@ nav_order: 1
 <script src="{{ '/assets/js/personal-raccoon.js' | relative_url | bust_file_cache }}" defer></script>
 
 <div class="personal-publications">
-{% assign journals = site.data.personal_publications | where: 'kind', 'journal' %}
-{% assign groups = journals | group_by: 'year' %}
+{% assign groups = site.data.personal_publications | group_by: 'year' %}
 {% for group in groups %}
 <section class="personal-publication-year" aria-labelledby="year-{{ group.name }}">
 <h2 id="year-{{ group.name }}">{{ group.name }}</h2>
 <div>
 {% for paper in group.items %}
 <article class="personal-paper">
-<h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
-<p class="personal-authors">{% for author in paper.authors %}{% if author == 'Daoyang Dong' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+<h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+<p class="personal-authors">{% for author in paper.authors %}{% if author == 'Daoyang Dong' %}<strong>{{ author }}</strong>{% else %}<span>{{ author }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{% if paper.kind == 'submitted' %}
+<p class="personal-venue"><em>Submitted manuscript</em> ({{ paper.year }}).</p>
+{% else %}
 <p class="personal-venue"><em>{{ paper.journal }}</em>{% if paper.volume != empty and paper.volume %}, {{ paper.volume }}{% endif %}{% if paper.pages != empty and paper.pages %}, {{ paper.pages }}{% endif %} ({{ paper.year }}).</p>
 <p class="personal-paper-links"><a href="{{ paper.url }}">DOI ↗</a></p>
+{% endif %}
 </article>
 {% endfor %}
 </div>

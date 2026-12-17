@@ -75,13 +75,17 @@ nav: false
 <section class="research-publication" aria-labelledby="selected-publications">
 <div class="section-label"><h2 id="selected-publications">Selected papers</h2><a href="{{ '/publications/' | relative_url }}">Publications →</a></div>
 <div>
-{% assign selected = site.data.personal_publications | where: 'kind', 'journal' | where: 'selected', true %}
+{% assign selected = site.data.personal_publications | where: 'selected', true %}
 {% for paper in selected %}
 
 <article class="personal-paper">
-<h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
-<p class="personal-authors">{% for author in paper.authors %}{% if author == 'Daoyang Dong' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+<h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+<p class="personal-authors">{% for author in paper.authors %}{% if author == 'Daoyang Dong' %}<strong>{{ author }}</strong>{% else %}<span>{{ author }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{% if paper.kind == 'submitted' %}
+<p class="personal-venue"><em>Submitted manuscript</em> ({{ paper.year }}).</p>
+{% else %}
 <p class="personal-venue"><em>{{ paper.journal }}</em>, {{ paper.year }}.</p>
+{% endif %}
 </article>
 {% endfor %}
 </div>

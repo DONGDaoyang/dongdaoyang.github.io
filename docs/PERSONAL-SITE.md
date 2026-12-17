@@ -14,7 +14,7 @@ The local personal-site directory is `dongdaoyang.github.io`. Check `git remote 
 
 ## Publication scope
 
-Only published journal articles from 2025 onward arising from the HKUST period are displayed. Preprints are excluded. Publications from the Southeast University period are excluded, even when their publication year is 2025 or later.
+The site lists journal articles from the HKUST period from 2025 onward and the first-author Opt-IS manuscript submitted in 2026. Use `kind: "submitted"` for that manuscript until publication. The listing shows the title, authors, submission status and year. Preprints and publications from the Southeast University period remain excluded.
 
 ## Project scope
 
