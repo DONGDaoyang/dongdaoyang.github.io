@@ -197,6 +197,7 @@ h2,
 .personal-links a:hover,
 .section-label > a,
 .personal-paper-links a,
+.award-result a,
 .personal-paper h3 a:hover {
   color: var(--personal-accent);
 }
@@ -394,56 +395,6 @@ body :is(button, a):focus-visible {
   color: var(--personal-muted);
   text-wrap: balance;
 }
-.research-awards {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 2rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--personal-line);
-}
-.research-awards h2,
-.award-result h3 {
-  margin: 0 0 0.45rem;
-  font: 600 1.65rem/1.25 var(--display);
-  letter-spacing: -0.02em;
-}
-.research-awards a {
-  color: var(--personal-accent);
-}
-.research-awards p {
-  margin: 0;
-  font-size: 1.22rem;
-  line-height: 1.45;
-  color: var(--personal-muted);
-  text-wrap: balance;
-}
-.research-awards > :first-child {
-  position: relative;
-  padding-left: 4rem;
-}
-.research-awards > :first-child::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 48px;
-  height: 48px;
-  background: url("../img/personal/trophy.svg") center/contain no-repeat;
-}
-@media (max-width: 1000px) {
-  .research-awards {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-  .research-awards > :first-child {
-    grid-column: 1 / -1;
-  }
-}
-@media (max-width: 640px) {
-  .research-awards {
-    grid-template-columns: 1fr;
-    padding: 2rem 0;
-  }
-}
 .research-focus {
   padding: 2.25rem 0 3.75rem;
   border-top: 1px solid var(--personal-line);
@@ -479,7 +430,8 @@ body :is(button, a):focus-visible {
   color: var(--personal-muted);
   margin: 0;
 }
-.research-publication {
+.research-publication,
+.research-awards {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 2rem;
@@ -489,14 +441,36 @@ body :is(button, a):focus-visible {
 .section-label h2 {
   margin: 0 0 1rem;
 }
-.personal-paper {
+.research-awards {
+  scroll-margin-top: 76px;
+}
+.research-awards h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.award-result .personal-venue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.award-description {
+  margin: 0.6rem 0 0;
+  font-size: 1.26rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.personal-paper,
+.award-result {
   margin-bottom: 2.25rem;
 }
-.personal-paper:last-child {
+.personal-paper:last-child,
+.award-result:last-child {
   margin-bottom: 0;
 }
 
-.personal-paper h3 {
+.personal-paper h3,
+.award-result h3 {
   margin: 0 0 0.8rem;
   text-wrap: balance;
   font-size: 1.77rem;
@@ -530,7 +504,6 @@ body :is(button, a):focus-visible {
   line-height: 1.55;
 }
 
-.research-awards p span,
 .personal-authors > * {
   white-space: nowrap;
 }
@@ -701,7 +674,8 @@ footer.sticky-bottom {
   }
   .research-opening,
   .research-questions,
-  .research-publication {
+  .research-publication,
+  .research-awards {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
