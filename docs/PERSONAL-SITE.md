@@ -41,7 +41,7 @@ At 1× flight speed the highlighted band spans 45–70% power. Both limits scale
 
 Below the band, missing struts connect adjacent openings. Above it, sparks fly from the melt pool and metal drips into the cells, narrowing or closing them. Flight speed changes the scan time while cooling, release and the tail swing keep their own timing.
 
-The Software page uses the AM-Bench 2018-1 cantilever figures from the RSHub archive in `assets/img/cases/cantilever/`, with the original PDFs in `assets/pdf/cases/cantilever/`. The uplift values are the first `post_cut_uz_mm` samples in `assets/data/cases/cantilever/warpage-{25,50}-layer.csv`. The personal portrait is excluded from the Jekyll build.
+The Software page links the Opt-IS title to its source repository and shows two static AM-Bench 2018-1 cantilever figures from the RSHub archive, `results-cover.png` and `warpage.png` in `assets/img/cases/cantilever/`. The personal portrait is excluded from the Jekyll build.
 
 The pixel raccoon in `assets/js/personal-raccoon.js` flies above the print on Research, tosses a table tennis ball on Publications and types at a laptop on Software. Clicking the raccoon puts it to sleep or wakes it. Reduced-motion mode uses static poses and print stages.
 

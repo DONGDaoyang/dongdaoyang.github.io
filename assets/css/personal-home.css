@@ -125,7 +125,6 @@ body > .container[role="main"] {
 
 h1,
 h2,
-.personal-project h3:not(.personal-kicker),
 .personal-section h3 {
   font: 600 2rem/1.18 var(--display);
   letter-spacing: -0.023em;
@@ -145,13 +144,6 @@ h2,
   grid-template-columns: 43% 55%;
   gap: 2%;
   padding: 3rem 0 4.5rem;
-}
-.personal-kicker {
-  margin-bottom: 1rem;
-  color: var(--personal-accent);
-  font: 600 1.14rem/1.6 var(--display);
-  letter-spacing: normal;
-  text-wrap: balance;
 }
 .research-lead h1 {
   font: 400 min(8.25vw, 7rem)/1.08 var(--name);
@@ -534,7 +526,7 @@ body :is(button, a):focus-visible {
 
 .personal-project {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 2.5rem;
   margin: 2.4rem 0;
 }
@@ -547,13 +539,19 @@ body :is(button, a):focus-visible {
   font-size: 1.425rem;
   line-height: 1.5;
   color: var(--personal-muted);
+  text-wrap: balance;
 }
-.personal-project h3:not(.personal-kicker) {
-  font: 600 2.1rem/1.25 var(--display);
-  margin: 2rem 0 0.8rem;
+.personal-project h2 a {
+  color: inherit;
 }
-.personal-project-links {
-  font-weight: 700;
+.personal-project h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+.personal-project h2 span {
+  color: inherit;
+  font-size: 0.55em;
+  vertical-align: middle;
 }
 #cantilever {
   scroll-margin-top: 95px;
@@ -575,26 +573,11 @@ body :is(button, a):focus-visible {
   padding: 10px;
   border-radius: 5px;
 }
-.case-figures a:hover img {
-  outline: 2px solid var(--personal-accent);
-}
 .case-figures figcaption {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   padding-top: 0.6rem;
   font-weight: 600;
   font-size: 1.26rem;
   line-height: 1.35;
-}
-.case-figures figcaption span {
-  font: 500 1.2rem/1 var(--mono);
-  color: var(--personal-accent);
-}
-.case-figures figcaption a {
-  margin-left: auto;
-  white-space: nowrap;
-  font-size: 1.11rem;
 }
 @media (max-width: 960px) {
   .personal-project {
@@ -612,11 +595,6 @@ body :is(button, a):focus-visible {
   .case-figures img {
     height: auto;
     max-height: 320px;
-  }
-}
-@media (max-width: 500px) {
-  .personal-kicker span {
-    display: none;
   }
 }
 footer.sticky-bottom {
