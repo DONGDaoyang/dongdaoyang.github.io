@@ -129,44 +129,33 @@
   sample.width = width;
   sample.height = gauge;
   const metal = sample.getContext("2d");
+  // Replace the central cells with a stencil. The openings are empty
+  // from the first deposited layer, and bend with the surrounding webs.
+  const letters = [
+    "#####....#####....##...##",
+    "######...######...##...##",
+    "##..###..##..###..##...##",
+    "##...##..##...##...##.##.",
+    "##...##..##...##...#####.",
+    "##...##..##...##....###..",
+    "##..###..##..###....###..",
+    "######...######.....###..",
+    "#####....#####......###..",
+  ];
+  const unit = 5;
+  const x0 = Math.floor((width - letters[0].length * unit) / 2);
+  const y0 = Math.floor((gauge - letters.length * unit) / 2);
   function occupied(x, y) {
     if (y < 0 || y >= gauge || x < 0 || x >= width) return false;
-    return x < tab || x >= tab + gauge || cell[y % pitch][x % pitch] === "#";
-  }
-  // Fuse the raised initials into the source metal so the print path,
-  // heat, defects and springback act on them along with the lattice.
-  function embossInitials() {
-    const letters = [
-      "#####....#####....##...##",
-      "######...######...##...##",
-      "##..###..##..###..##...##",
-      "##...##..##...##...##.##.",
-      "##...##..##...##...#####.",
-      "##...##..##...##....###..",
-      "##..###..##..###....###..",
-      "######...######.....###..",
-      "#####....#####......###..",
-    ];
-    const unit = 5;
-    const x0 = Math.floor((width - letters[0].length * unit) / 2);
-    const y0 = Math.floor((gauge - letters.length * unit) / 2);
-    const face = metal.createLinearGradient(x0, y0, x0 + 5, y0 + letters.length * unit);
-    face.addColorStop(0, "#ffffff");
-    face.addColorStop(0.46, "#c6e6ff");
-    face.addColorStop(0.5, "#95bddd");
-    face.addColorStop(1, "#edfaff");
-    function layer(color, margin, dy) {
-      metal.fillStyle = color;
-      letters.forEach((row, j) => {
-        for (let i = 0; i < row.length; i++) {
-          if (row[i] === "#") metal.fillRect(x0 + i * unit - margin, y0 + j * unit - margin + dy, unit + 2 * margin, unit + 2 * margin);
-        }
-      });
+    if (x < tab || x >= tab + gauge) return true;
+    if (Math.abs(x + 0.5 - width / 2) < 4 * pitch && Math.abs(y + 0.5 - gauge / 2) < 1.5 * pitch) {
+      const i = Math.floor((x - x0) / unit);
+      const j = Math.floor((y - y0) / unit);
+      // Support the two D counters from below, even on the half-built part.
+      if (j >= 7 && (i === 3 || i === 12) && Math.abs(((x - x0) % unit) - 2) <= 1) return true;
+      return letters[j]?.[i] !== "#";
     }
-    layer("#122740", 3, 1);
-    layer("#345577", 1, 2);
-    layer("#ffffff", 0, -1);
-    layer(face, 0, 0);
+    return cell[y % pitch][x % pitch] === "#";
   }
   function prepareSample() {
     const image = metal.createImageData(width, gauge);
@@ -189,7 +178,6 @@
       }
     }
     metal.putImageData(image, 0, 0);
-    embossInitials();
     // Engraved fiducials and alignment marks on the solid tabs.
     for (const x of [0, width - tab]) {
       metal.fillStyle = "#20395570";
@@ -633,8 +621,8 @@
       canvas.setAttribute(
         "aria-label",
         [
-          "A flying raccoon uses its laser visor to print a metal lattice with DDY at its center.",
-          "The metal lattice with raised DDY initials cools on temporary supports.",
+          "A flying raccoon uses its laser visor to print a metal lattice with DDY cut out of its center.",
+          "The metal lattice with DDY cutouts cools on temporary supports.",
           "The DDY lattice lifts a table tennis ball. The raccoon swings its striped tail and sends the ball flying.",
         ][stage] +
           (defects.has("high") ? " The overheated struts sag into the openings." : "") +
