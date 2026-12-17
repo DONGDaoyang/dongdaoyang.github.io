@@ -4,7 +4,8 @@ The personal homepage is published at <https://dongdaoyang.github.io/>.
 
 ## Editing
 
-- `_pages/about.md`: biography, research interests, featured projects, education, and honors.
+- `_pages/about.md`: research homepage with a metal metamaterial printing animation, research questions, and selected publications.
+- `_pages/profile.md`: redirect from the old `/about/` address to the research homepage.
 - `_pages/publications.md` and `_data/personal_publications.json`: publications, ordered by year. Set `selected: true` to feature a paper on the homepage.
 - `_pages/projects.md`: research software and resources.
 - `assets/css/personal-home.css`: site-specific presentation; no theme layouts or includes are overridden.
@@ -13,7 +14,7 @@ The local personal-site directory is `dongdaoyang.github.io`. Check `git remote 
 
 ## Publication scope
 
-Only published journal articles from 2025 onward arising from the HKUST period are displayed. Preprints are excluded. Publications from the Southeast University period are excluded, even when their publication year is 2025 or later. Education history is retained.
+Only published journal articles from 2025 onward arising from the HKUST period are displayed. Preprints are excluded. Publications from the Southeast University period are excluded, even when their publication year is 2025 or later.
 
 ## Project scope
 
@@ -24,10 +25,20 @@ Show only software personally developed or maintained by Daoyang Dong. Coauthors
 Personal content was checked on 6 November 2026 against:
 
 - [Archived personal biography](archive/personal-bio.md): degree completion years and the February 2025 CMSL Lab start date.
-- [HKUST group profile](https://cetxue.people.ust.hk/team-members): portrait, affiliation, education, fellowship, and institutional email. The portrait is the existing public group photograph of Daoyang Dong.
+- [HKUST group profile](https://cetxue.people.ust.hk/team-members): affiliation, education, fellowship, and institutional email.
 - [HKUST AM-Bench award record](https://researchportal.hkust.edu.hk/en/prizes/am-bench-2025-challenge/): team members, challenge identifiers, and placements.
 - [ORCID](https://orcid.org/0009-0002-8854-9964): research identifier, cross-checked against the public name and publication record.
 - Crossref's DOI records: journal publication titles, complete author lists, volumes, article numbers, and publication years. Use the `url` field of each publication to inspect its source. Publication years follow the journal issue year where available.
 - [Opt-IS](https://github.com/CMSL-HKUST/Opt-IS): project description and the repository contribution history for DONGDaoyang.
 
-The visual reference is [Weipeng Xu's homepage](https://xwpken.github.io/). The personal text and stylesheet were written for this site; no reference-site biography or portrait is reused. CV files, unpublished papers, and unverified profile links are omitted.
+The animation in `assets/js/personal-printer.js` uses a projected unit-cell pattern from a planar specimen with a square central region and two solid end tabs. The script stores a small pixel mask, so the website does not need the original mesh.
+
+The [mechanical metamaterial paper](https://doi.org/10.1016/j.ijmecsci.2026.111832) provides context for the geometry. Laser melting, cooling, and the exaggerated springback that launches the ball are a schematic illustration of metal printing. They do not reproduce the paper’s fabrication process or measurements.
+
+The Software page uses the AM-Bench 2018-1 cantilever figures from the RSHub archive in `assets/img/cases/cantilever/`, with the original PDFs in `assets/pdf/cases/cantilever/`. The uplift values are the first `post_cut_uz_mm` samples in `assets/data/cases/cantilever/warpage-{25,50}-layer.csv`. The personal portrait is excluded from the Jekyll build.
+
+The navbar and favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`.
+
+DM Sans is self-hosted from the [Google Fonts repository](https://github.com/google/fonts), under `ofl/dmsans`. Its SIL Open Font License file is retained beside the font in `assets/fonts/personal/`. No Google Fonts network request is needed.
+
+CV files, unpublished papers, and unverified profile links are omitted.

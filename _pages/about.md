@@ -1,6 +1,6 @@
 ---
 layout: default
-title: About
+title: Research
 permalink: /
 nav: false
 ---
@@ -9,73 +9,49 @@ nav: false
 
 <div class="personal-home" markdown="1">
 
-<section class="personal-hero" aria-labelledby="personal-name">
-<div class="personal-intro" markdown="1">
-
-<p class="personal-kicker">COMPUTATIONAL MECHANICS · HKUST</p>
-
-# Daoyang Dong {#personal-name}
-
-<p class="personal-role">PhD student · Hong Kong PhD Fellowship Scheme</p>
-
-I am a PhD student in the [Department of Civil and Environmental Engineering](https://ce.hkust.edu.hk/) at the [Hong Kong University of Science and Technology](https://hkust.edu.hk/), working with [Prof. Tianju Xue](https://cetxue.people.ust.hk/) in the Computational Mechanics and Scientific Learning (CMSL) Lab.
-
-My research focuses on **residual stress and distortion in metal additive manufacturing**, **differentiable finite element analysis**, and **optimization-based inherent strain methods**. I am interested in connecting physical models, numerical simulation, and gradient-based optimization.
-
-I received my B.S. and M.S. degrees in Civil Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2021 and 2024, respectively, and joined the CMSL Lab in February 2025.
-
+<section class="research-opening" aria-labelledby="research-title">
+<div class="research-lead">
+<p class="discipline">Computational mechanics</p>
+<h1 id="research-title">Daoyang <span>Dong</span></h1>
+<p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST</a></p>
+<p class="research-summary">I study how heating and cooling affect <strong>3D-printed metal parts</strong>. I use differentiable simulation and optimization to predict residual stress and distortion.</p>
 <nav class="personal-links" aria-label="Contact and research profiles">
-<a href="mailto:ddongac@connect.ust.hk">Email</a>
-<a href="https://github.com/DONGDaoyang">GitHub</a>
-<a href="https://orcid.org/0009-0002-8854-9964">ORCID</a>
+<a href="mailto:ddongac@connect.ust.hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>
+<a href="https://github.com/DONGDaoyang"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.25.8-.56v-2.2c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.78.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.26c0 .31.22.67.82.56A12 12 0 0 0 12 0"/></svg>GitHub</a>
+<a href="https://orcid.org/0009-0002-8854-9964"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="none" stroke="var(--personal-paper)" stroke-width="1.8" d="M7 6v1.8M7 9v9M11 17V8h3a4.5 4.5 0 0 1 0 9z"/></svg>ORCID</a>
 </nav>
-
 </div>
-<figure class="personal-portrait">
-<img src="{{ '/assets/img/personal/daoyang-dong.jpg' | relative_url }}" alt="Daoyang Dong" width="360" height="270" fetchpriority="high">
-<figcaption>Hong Kong University of<br>Science and Technology</figcaption>
-</figure>
+<div class="printer" role="group" aria-label="Metal additive manufacturing demonstration" hidden>
+<div class="print-view">
+<div class="view-title">Metamaterial</div>
+<canvas width="480" height="336" role="img" aria-label="Laser building a planar mechanical metamaterial"></canvas>
+</div>
+<div class="printer-controls">
+<button type="button" class="print-action"><span>Start print</span></button>
+<div class="stages" aria-label="Inspect each stage" role="group">
+<button type="button">Melt</button>
+<button type="button">Cool</button>
+<button type="button">Release</button>
+</div>
+</div>
+<div class="print-timeline" aria-hidden="true"></div>
+<p class="printer-label" role="status"></p>
+</div>
+<script src="{{ '/assets/js/personal-printer.js' | relative_url | bust_file_cache }}" defer></script>
 </section>
 
-<section class="personal-section" aria-labelledby="research-interests" markdown="1">
-
-## Research interests {#research-interests}
-
-- **Metal additive manufacturing:** thermal-mechanical process simulation, residual stress, and distortion.
-- **Differentiable simulation and optimization:** finite element analysis, parameter calibration, and inherent strain methods.
-- **Efficient computational modeling:** computational acceleration for process simulation and manufacturing-related problems.
-
+<section class="research-focus" aria-labelledby="research-focus-title">
+<h2 id="research-focus-title">Research focus</h2>
+<div class="research-questions">
+<article><img src="{{ '/assets/img/personal/layers.svg' | relative_url }}" width="44" height="44" alt=""><h3>Metal additive manufacturing</h3><p>How do repeated heating and cooling cycles leave residual stress and change a printed part’s shape?</p></article>
+<article><img src="{{ '/assets/img/personal/mesh.svg' | relative_url }}" width="44" height="44" alt=""><h3>Differentiable simulation</h3><p>How can we use gradients from finite element simulations to calibrate inherent strain?</p></article>
+<article><img src="{{ '/assets/img/personal/scales.svg' | relative_url }}" width="44" height="44" alt=""><h3>Multiscale modeling</h3><p>How can local thermal and mechanical models help predict distortion across an entire part?</p></article>
+</div>
 </section>
 
-<section class="personal-section" aria-labelledby="selected-projects" markdown="1">
-
-<div class="personal-section-heading">
-<h2 id="selected-projects">Selected projects</h2>
-<a href="{{ '/projects/' | relative_url }}">All projects →</a>
-</div>
-
-<article class="personal-project">
-<a class="personal-project-preview" href="https://github.com/CMSL-HKUST/Opt-IS" aria-label="Opt-IS source code"><img src="{{ '/assets/img/personal/opt-is-simulation.png' | relative_url }}" alt="Temperature field in a single-track additive manufacturing simulation" width="1164" height="656" loading="lazy"></a>
-<div markdown="1">
-
-### [Opt-IS](https://github.com/CMSL-HKUST/Opt-IS)
-
-A finite element workflow connecting local thermal-mechanical simulation, optimization of inherent strain, and macroscale residual stress and distortion prediction. Built on JAX-FEM and automatic differentiation.
-
-<p class="personal-project-meta">Differentiable simulation · Additive manufacturing</p>
-
-</div>
-</article>
-
-</section>
-
-<section class="personal-section" aria-labelledby="selected-publications" markdown="1">
-
-<div class="personal-section-heading">
-<h2 id="selected-publications">Selected publications</h2>
-<a href="{{ '/publications/' | relative_url }}">All publications →</a>
-</div>
-
+<section class="research-publication" aria-labelledby="selected-publications">
+<div class="section-label"><h2 id="selected-publications">Selected papers</h2><a href="{{ '/publications/' | relative_url }}">Publications →</a></div>
+<div>
 {% assign selected = site.data.personal_publications | where: 'kind', 'journal' | where: 'selected', true %}
 {% for paper in selected %}
 
@@ -85,36 +61,7 @@ A finite element workflow connecting local thermal-mechanical simulation, optimi
 <p class="personal-venue"><em>{{ paper.journal }}</em>, {{ paper.year }}.</p>
 </article>
 {% endfor %}
-
-</section>
-
-<section class="personal-section" aria-labelledby="education" markdown="1">
-
-## Education {#education}
-
-<div class="personal-education">
-<div><span class="personal-date">2025–present</span><p><strong>Hong Kong University of Science and Technology</strong><br>PhD studies in Civil Engineering · Hong Kong PhD Fellowship Scheme</p></div>
-<div><span class="personal-date">2021–2024</span><p><strong>Southeast University</strong><br>Master's degree in Civil Engineering</p></div>
-<div><span class="personal-date">2017–2021</span><p><strong>Southeast University</strong><br>Bachelor's degree in Civil Engineering</p></div>
 </div>
-
-</section>
-
-<section class="personal-section" aria-labelledby="recognition" markdown="1">
-
-## Selected honors {#recognition}
-
-<div class="personal-honor" markdown="1">
-
-**AM-Bench 2025 Challenge** · With Shuheng Liao and Tianju Xue
-
-- **1st place**, baseplate deflection prediction (CHAL-AMB2025-04-BD).
-- **2nd place**, residual elastic strain prediction (CHAL-AMB2025-04-RS02).
-
-[HKUST award record ↗](https://researchportal.hkust.edu.hk/en/prizes/am-bench-2025-challenge/)
-
-</div>
-
 </section>
 
 </div>

@@ -1,4 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#176486" />
-  <text x="32" y="41" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">DD</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <title>Front-facing cowboy at sunset</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffbd4e"/>
+      <stop offset=".56" stop-color="#ff5c22"/>
+      <stop offset="1" stop-color="#b21312"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sun)" d="M16 1h16v2h5v3h4v4h3v5h2v5h1v10h-2v5h-3v4h-4v3h-5v2H15v-2h-5v-3H6v-4H3v-5H1V19h2v-5h2v-4h3V6h4V3h4z"/>
+  <path fill="#ffbe51" d="M3 25h11v1H3zm32-3h11v1H35zM6 29h13v1H6zm31-2h6v1h-6z"/>
+  <!-- Front-facing portrait, shoulders and upturned collar -->
+  <path fill="#140f16" d="M13 18h22v12h-2v3h-3v2h5v2h5v3h3v3h2v4H3v-4h2v-3h3v-3h5v-2h5v-2h-3v-3h-2z"/>
+  <path fill="#65251d" d="M9 39h5v-3h5v3h3v3h2v5h-3v-3h-4v-3H9zm30 0h-5v-3h-5v3h-3v3h-2v5h3v-3h4v-3h8z"/>
+  <path fill="#ff8a37" d="M5 40h4v-2h5v-2h4v2h-4v2H9v2H5zm38 0h-4v-2h-5v-2h-4v2h4v2h5v2h4z"/>
+  <path fill="#8c3825" d="M16 23h16v7h-2v3h-2v2h-2v2h-4v-2h-2v-2h-2v-3h-2z"/>
+  <path fill="#ff9141" d="M16 24h7v5h3v2h-4v-1h-4v-2h-2zm10 0h6v4h-2v2h-3v-2h-1zm-6 8h8v2h-3v1h-3v-1h-2z"/>
+  <path fill="#ffda85" d="M16 25h2v3h-2zm7 3h2v2h-2zm5 0h2v1h-2z"/>
+  <path fill="#170f18" d="M16 23h16v2H16zm1 2h5v2h-5zm9 0h5v2h-5zm-5 7h6v1h-6z"/>
+  <path fill="#fff0bd" d="M19 25h2v1h-2zm8 0h2v1h-2z"/>
+  <!-- Broad, upturned felt brim -->
+  <path fill="#130e14" d="M3 15h4v2h6v-4h2V8h2V5h6v1h5V5h5v3h2v5h2v4h4v-2h4v4h-2v2h-5v2H11v-2H6v-2H3z"/>
+  <path fill="#47251f" d="M16 9h2V7h4v2h4V7h4v2h2v5H16zM6 18h6v2H8v-1H6zm31 0h5v1h-3v1h-5v-1h3z"/>
+  <path fill="#8f4828" d="M19 7h3v2h-3v3h-2V9h2zm11 0h2v2h-2zm3 3h1v3h-1z"/>
+  <path fill="#f9a54b" d="M3 15h4v1H3zm38 0h4v1h-4zm-26-2h1v3h-1zm17-7h1v2h-1z"/>
 </svg>

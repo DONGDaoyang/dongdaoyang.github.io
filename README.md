@@ -4,15 +4,16 @@ Academic homepage at **https://dongdaoyang.github.io/**, built with Jekyll and a
 
 ## Edit the site
 
-| Content                                              | File                               |
-| ---------------------------------------------------- | ---------------------------------- |
-| Biography, research interests, education, and honors | `_pages/about.md`                  |
-| Publications                                         | `_data/personal_publications.json` |
-| Publications page                                    | `_pages/publications.md`           |
-| Research projects                                    | `_pages/projects.md`               |
-| Portrait and project previews                        | `assets/img/personal/`             |
-| Page styling                                         | `assets/css/personal-home.css`     |
-| Site settings                                        | `_config.yml`                      |
+| Content                        | File                               |
+| ------------------------------ | ---------------------------------- |
+| Research homepage              | `_pages/about.md`                  |
+| Publications                   | `_data/personal_publications.json` |
+| Publications page              | `_pages/publications.md`           |
+| Research projects              | `_pages/projects.md`               |
+| Pixel art and project previews | `assets/img/personal/`             |
+| Interactive printer            | `assets/js/personal-printer.js`    |
+| Page styling                   | `assets/css/personal-home.css`     |
+| Site settings                  | `_config.yml`                      |
 
 See [content sources and maintenance notes](docs/PERSONAL-SITE.md).
 
