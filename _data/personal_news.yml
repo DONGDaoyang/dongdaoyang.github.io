@@ -1,0 +1,3 @@
+- text: I’m building a library for simulating metal additive manufacturing with the particle finite element method (PFEM).
+- month: "2026-10"
+  text: We launched [RSHub](https://rshub-am.github.io/) and released the [Opt-IS source code](https://github.com/CMSL-HKUST/Opt-IS).

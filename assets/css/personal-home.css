@@ -423,10 +423,7 @@ body :is(button, a):focus-visible {
   color: var(--personal-muted);
   margin: 0;
 }
-.personal-date {
-  display: block;
-  font: 500 0.78rem/1.6 var(--mono);
-}
+.research-news,
 .research-publication,
 .research-awards {
   display: grid;
@@ -438,8 +435,50 @@ body :is(button, a):focus-visible {
 .section-label h2 {
   margin: 0 0 1rem;
 }
+.research-news,
 .research-awards {
   scroll-margin-top: 76px;
+}
+.research-news ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.research-news li {
+  display: grid;
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+  gap: 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+.research-news li + li {
+  margin-top: 1.4rem;
+}
+.research-news li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  width: 0.4em;
+  height: 0.4em;
+  background: var(--personal-accent);
+}
+.research-news li:has(> span)::before {
+  background: #ff9d43;
+}
+.research-news time,
+.research-news li > span {
+  font-weight: 600;
+}
+.research-news p {
+  margin: 0;
+  color: var(--personal-muted);
+  text-wrap: pretty;
+}
+.research-news a {
+  color: var(--personal-accent);
+  font-weight: 600;
 }
 .research-awards h2 {
   display: flex;
@@ -676,6 +715,7 @@ footer.sticky-bottom {
   }
   .research-opening,
   .research-questions,
+  .research-news,
   .research-publication,
   .research-awards {
     grid-template-columns: minmax(0, 1fr);
@@ -683,6 +723,13 @@ footer.sticky-bottom {
   }
   .research-opening {
     padding: 2.3rem 0;
+  }
+  .research-news li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+  .research-news h2 {
+    margin: 0;
   }
   .research-lead h1 {
     font-size: min(12.3vw, 4.7rem);

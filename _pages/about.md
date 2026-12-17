@@ -63,6 +63,22 @@ nav: false
 <script src="{{ '/assets/js/personal-printer.js' | relative_url | bust_file_cache }}" defer></script>
 </section>
 
+<section id="news" class="research-news" aria-labelledby="news-title">
+<div class="section-label"><h2 id="news-title">News</h2></div>
+<ol>
+{% for item in site.data.personal_news %}
+<li>
+{% if item.month %}
+<time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: "%b %Y" }}</time>
+{% else %}
+<span>Now</span>
+{% endif %}
+{{ item.text | markdownify }}
+</li>
+{% endfor %}
+</ol>
+</section>
+
 <section class="research-focus" aria-labelledby="research-focus-title">
 <h2 id="research-focus-title">Research focus</h2>
 <div class="research-questions">

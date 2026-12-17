@@ -5,6 +5,7 @@ The personal homepage is published at <https://dongdaoyang.github.io/>.
 ## Editing
 
 - `_pages/about.md`: research homepage with a metal metamaterial printing animation, research questions, and selected publications.
+- `_data/personal_news.yml`: News below the print demonstration. Put current work first without a month, followed by dated items in descending order. Use `month: "YYYY-MM"` for dated entries and Markdown for links.
 - `_data/personal_awards.json`: homepage Awards section immediately after Selected papers. Each result has its own entry with the placement, prediction task, team, event and official results link. Keep team members in the order shown in the official results.
 - `_pages/profile.md`: redirect from the old `/about/` address to the research homepage.
 - `_pages/publications.md` and `_data/personal_publications.json`: publications, ordered by year. Set `selected: true` to feature a paper on the homepage.
