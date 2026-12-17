@@ -14,6 +14,7 @@
   --halo: #21589042;
   --name: "Daoyang Pixel", "DM Sans", sans-serif;
   --display: "DM Sans", Arial, sans-serif;
+  --publication-font: "Newsreader", Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 html[data-theme="dark"] {
@@ -530,7 +531,7 @@ body :is(button, a):focus-visible {
 }
 .award-description {
   margin: 0.6rem 0 0;
-  font-size: 1.134rem;
+  font-size: 1rem;
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -545,12 +546,13 @@ body :is(button, a):focus-visible {
 
 .personal-paper h3,
 .award-result h3 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.55rem;
   text-wrap: balance;
+  font-family: var(--publication-font);
   font-size: 1.593rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .personal-paper h3 a {
@@ -574,8 +576,15 @@ body :is(button, a):focus-visible {
 .personal-paper-links {
   margin: 0.35rem 0;
   color: var(--personal-muted);
-  font-size: 1.134rem;
+  font-size: 1rem;
   line-height: 1.55;
+}
+
+.personal-paper .personal-venue em {
+  font-family: var(--publication-font);
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 500;
 }
 
 .personal-authors > * {
