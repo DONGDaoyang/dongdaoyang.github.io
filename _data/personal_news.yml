@@ -1,9 +1,9 @@
-- text: I’m building a library for simulating metal additive manufacturing with the particle finite element method (PFEM).
+- text: I’m building a PFEM library for metal additive manufacturing.
 - month: "2026-10"
-  text: We launched [RSHub](https://rshub-am.github.io/) and released the [Opt-IS source code](https://github.com/CMSL-HKUST/Opt-IS).
+  text: We released [RSHub](https://rshub-am.github.io/) and [Opt-IS](https://github.com/CMSL-HKUST/Opt-IS).
 - month: "2026-02"
-  text: I got our wire-fed directed energy deposition (Wire-DED) system up and running.
+  text: I got our Wire-DED system running.
 - month: "2025-12"
-  text: At [NIST AM-Bench 2025](#awards), our team placed first in predicting baseplate deflection and second in predicting residual elastic strain.
+  text: Our team won two awards at [NIST AM-Bench 2025](#awards).
 - month: "2025-02"
   text: I joined [CMSL](https://cetxue.people.ust.hk/team-members) at HKUST.
