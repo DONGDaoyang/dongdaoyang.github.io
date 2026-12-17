@@ -15,6 +15,10 @@ nav: false
 <h1 id="research-title">Daoyang <span>Dong</span></h1>
 <p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST<img src="{{ '/assets/img/personal/red-bird.svg' | relative_url }}" width="20" height="34" alt=""></a></p>
 <p class="research-summary">I use <strong>computational mechanics</strong> to study and design materials and structures. My interests span mechanical metamaterials, thin-walled structures and additive manufacturing.</p>
+<div class="personal-education">
+<img src="{{ '/assets/img/personal/graduation-cap.svg' | relative_url }}" width="36" height="32" alt="">
+<p><strong>Southeast University (SEU)</strong>B.S. and M.S. in Civil Engineering</p>
+</div>
 <nav class="personal-links" aria-label="Contact and research profiles">
 <a href="mailto:ddongac@connect.ust.hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>
 <a href="https://github.com/DONGDaoyang"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.25.8-.56v-2.2c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.78.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.26c0 .31.22.67.82.56A12 12 0 0 0 12 0"/></svg>GitHub</a>

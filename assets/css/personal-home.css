@@ -177,6 +177,23 @@ h2,
   color: var(--personal-ink);
   font-weight: 500;
 }
+.personal-education {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  color: var(--personal-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.personal-education p {
+  margin: 0;
+}
+.personal-education strong {
+  display: block;
+  color: var(--personal-ink);
+  font-weight: 600;
+}
 .personal-links {
   display: flex;
   flex-wrap: wrap;
@@ -813,6 +830,10 @@ footer.sticky-bottom {
   .research-summary {
     font-size: 0.95rem;
     line-height: 1.6;
+  }
+  .personal-education {
+    font-size: 0.95rem;
+    margin-top: 1rem;
   }
   .print-timeline {
     margin-top: 1rem;
