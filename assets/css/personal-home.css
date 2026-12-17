@@ -530,7 +530,7 @@ body :is(button, a):focus-visible {
 }
 .award-description {
   margin: 0.6rem 0 0;
-  font-size: 1.26rem;
+  font-size: 1.134rem;
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -547,7 +547,7 @@ body :is(button, a):focus-visible {
 .award-result h3 {
   margin: 0 0 0.8rem;
   text-wrap: balance;
-  font-size: 1.77rem;
+  font-size: 1.593rem;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -574,7 +574,7 @@ body :is(button, a):focus-visible {
 .personal-paper-links {
   margin: 0.35rem 0;
   color: var(--personal-muted);
-  font-size: 1.26rem;
+  font-size: 1.134rem;
   line-height: 1.55;
 }
 
