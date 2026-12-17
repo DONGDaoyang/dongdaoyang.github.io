@@ -8,11 +8,12 @@ middle_name:
 last_name: Dong
 contact_note: ""
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Daoyang Dong is a PhD student at HKUST working on computational mechanics,
-  differentiable simulation, and residual stress in metal additive manufacturing.
+  Daoyang Dong is a PhD student at HKUST studying computational mechanics,
+  differentiable simulation and multiscale modeling, with interests in mechanical
+  metamaterials, thin-walled structures and additive manufacturing.
 footer_text: >
   Civil and Environmental Engineering · HKUST.
-keywords: Daoyang Dong, HKUST, computational mechanics, additive manufacturing, residual stress, differentiable simulation
+keywords: Daoyang Dong, HKUST, computational mechanics, differentiable simulation, multiscale modeling, mechanical metamaterials, thin-walled structures, additive manufacturing
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: personal/dd.svg
 apple_touch_icon:

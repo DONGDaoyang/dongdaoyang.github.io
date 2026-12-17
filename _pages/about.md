@@ -14,7 +14,7 @@ nav: false
 <div class="research-lead">
 <h1 id="research-title">Daoyang <span>Dong</span></h1>
 <p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST</a></p>
-<p class="research-summary">I study how heating and cooling affect <strong>3D-printed metal parts</strong>. I use differentiable simulation and optimization to predict residual stress and distortion.</p>
+<p class="research-summary">I use <strong>computational mechanics</strong> to study and design materials and structures. My interests span mechanical metamaterials, thin-walled structures and additive manufacturing.</p>
 <nav class="personal-links" aria-label="Contact and research profiles">
 <a href="mailto:ddongac@connect.ust.hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>
 <a href="https://github.com/DONGDaoyang"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.25.8-.56v-2.2c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.78.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.26c0 .31.22.67.82.56A12 12 0 0 0 12 0"/></svg>GitHub</a>
@@ -82,9 +82,9 @@ nav: false
 <section class="research-focus" aria-labelledby="research-focus-title">
 <h2 id="research-focus-title">Research focus</h2>
 <div class="research-questions">
-<article><img src="{{ '/assets/img/personal/layers.svg' | relative_url }}" width="44" height="44" alt=""><h3>Metal additive manufacturing</h3><p>How do repeated heating and cooling cycles leave residual stress and change a printed part’s shape?</p></article>
-<article><img src="{{ '/assets/img/personal/chain.svg' | relative_url }}" width="44" height="44" alt=""><h3>Differentiable simulation</h3><p>How can we use gradients from finite element simulations to calibrate inherent strain?</p></article>
-<article><img src="{{ '/assets/img/personal/microscope.svg' | relative_url }}" width="44" height="44" alt=""><h3>Multiscale modeling</h3><p>How can local thermal and mechanical models help predict distortion across an entire part?</p></article>
+<article><img src="{{ '/assets/img/personal/layers.svg' | relative_url }}" width="44" height="44" alt=""><h3>Computational mechanics</h3><p>How do geometry and imperfections affect the strength and stability of thin-walled structures?</p></article>
+<article><img src="{{ '/assets/img/personal/chain.svg' | relative_url }}" width="44" height="44" alt=""><h3>Differentiable simulation</h3><p>How can simulation gradients help us infer material properties from experiments and optimize structural designs?</p></article>
+<article><img src="{{ '/assets/img/personal/microscope.svg' | relative_url }}" width="44" height="44" alt=""><h3>Multiscale modeling</h3><p>How do cell shapes and connections influence the way a metamaterial stretches, bends or twists?</p></article>
 </div>
 </section>
 
