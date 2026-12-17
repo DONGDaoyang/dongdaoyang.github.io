@@ -7,7 +7,7 @@
   const clamp = (n) => Math.max(0, Math.min(1, n));
   const ease = (t) => t * t * (3 - 2 * t);
   const action = printer.querySelector(".print-action");
-  const status = printer.querySelector(".printer-label");
+  const status = document.getElementById("print-status");
   const power = printer.querySelector("#laser-power");
   const speed = printer.querySelector("#flight-speed");
   const guide = printer.querySelector("#power-guide");

@@ -21,7 +21,7 @@ nav: false
 <a href="https://orcid.org/0009-0002-8854-9964"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="none" stroke="var(--personal-paper)" stroke-width="1.8" d="M7 6v1.8M7 9v9M11 17V8h3a4.5 4.5 0 0 1 0 9z"/></svg>ORCID</a>
 </nav>
 </div>
-<div class="printer" role="group" aria-label="Metal additive manufacturing demonstration" hidden>
+<div class="printer" role="group" aria-label="Metal additive manufacturing demonstration" aria-describedby="print-status" hidden>
 <div class="print-view">
 <canvas width="480" height="336" role="img" aria-label="A flying raccoon uses its laser visor to build a metal lattice"></canvas>
 <svg class="visor-beam" viewBox="0 0 160 112" aria-hidden="true" fill="none" stroke-linecap="round">
@@ -58,8 +58,8 @@ nav: false
 </div>
 </div>
 <div class="print-timeline" aria-hidden="true"></div>
-<p class="printer-label" role="status"></p>
 </div>
+<p id="print-status" class="printer-label" role="status"></p>
 <script src="{{ '/assets/js/personal-printer.js' | relative_url | bust_file_cache }}" defer></script>
 </section>
 
