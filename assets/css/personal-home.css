@@ -442,6 +442,7 @@ body :is(button, a):focus-visible {
 
 .personal-paper h3 {
   margin: 0 0 0.8rem;
+  text-wrap: balance;
   font-size: 1.77rem;
   font-weight: 500;
   line-height: 1.35;
@@ -451,13 +452,18 @@ body :is(button, a):focus-visible {
 .personal-paper h3 a {
   color: inherit;
 }
-.first-author-raccoon {
+.first-author-raccoon,
+.coauthor-raccoon {
   display: inline-block;
   width: 1.34em;
   height: auto;
   margin-right: 0.3em;
   vertical-align: -0.2em;
   image-rendering: pixelated;
+}
+.coauthor-raccoon {
+  filter: grayscale(1);
+  vertical-align: -0.32em;
 }
 
 .personal-authors,
