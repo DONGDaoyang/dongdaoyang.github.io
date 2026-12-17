@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" shape-rendering="crispEdges">
+<!-- Dome and lantern -->
+<path fill="#302632" d="M20 0h3v1h2v2h-7V1h2zM14 4h15v1h2v2h2v3H10V7h2V5h2z"/>
+<path fill="#aa503b" d="M19 2h5v2h-5z"/>
+<path fill="#40634a" d="M16 3h11v1h2v1h1v1h1v1h1v2H11V7h1V6h1V5h1V4h2z"/>
+<path fill="#a8b94d" d="M17 3h9v1h2v1h1v1h1v1H13V6h1V5h1V4h2z"/>
+<path fill="#e4ce62" d="M17 4h4v1h-2v1h-4V5h2z"/>
+<!-- Portico and steps -->
+<path fill="#59483e" d="M8 9h6V8h3V7h3V6h3v1h3v1h3v1h6v11H8z"/>
+<path fill="#d6bca0" d="M9 10h25v9H9zM15 9h3V8h7v1h3v1H15z"/>
+<path fill="#382f32" d="M14 11h15v8H14zM10 12h2v3h-2zM31 12h2v3h-2z"/>
+<path fill="#9c7c65" d="M15 14h13v4H15z"/>
+<path fill="#f5dfbc" d="M8 10h27v1H8zM14 11h2v7h-2zM19 11h1v7h-1zM23 11h1v7h-1zM27 11h2v7h-2zM12 18h19v1H12zM10 20h23v1H10z"/>
+<path fill="#443a38" d="M17 15h1v3h-1zM21 15h1v3h-1zM25 15h1v3h-1z"/>
+<!-- Octagonal pool and reflection -->
+<path fill="#20414b" d="M4 20h28v1h2v1h2v3h-2v1h-2v1h-3v1H7v-1H4v-1H2v-1H0v-3h2v-1h2z"/>
+<path fill="#26868c" d="M5 21h26v1h2v1h2v1h-2v1h-2v1h-3v1H8v-1H5v-1H3v-1H1v-1h2v-1h2z"/>
+<path fill="#84cfcb" d="M13 22h5v1h-5zM19 22h2v2h-2zM23 22h2v1h-2zM26 23h5v1h-5zM14 25h6v1h-6zM22 25h3v1h-3zM3 24h3v1H3z"/>
+<!-- Fountain -->
+<path fill="#14282b" d="M0 15h16v2h-2v1h-2v1h-2v4h1v1H5v-1h1v-4H4v-1H2v-1H0z"/>
+<path fill="#f6d49d" d="M1 15h14v1H1z"/>
+<path fill="#497d73" d="M4 17h7v1H8v1H7v-1H4zM7 20h1v3H7z"/>
+</svg>

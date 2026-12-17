@@ -17,7 +17,7 @@ nav: false
 <p class="research-summary">I use <strong>computational mechanics</strong> to study and design materials and structures. My interests span mechanical metamaterials, thin-walled structures and additive manufacturing.</p>
 <div class="personal-education">
 <img src="{{ '/assets/img/personal/graduation-cap.svg' | relative_url }}" width="36" height="32" alt="">
-<p><strong>Southeast University (SEU)</strong>B.S. and M.S. in Civil Engineering</p>
+<p><strong>Southeast University <span>(SEU)<img src="{{ '/assets/img/personal/seu-pond.svg' | relative_url }}" width="36" height="28" alt=""></span></strong>B.S. and M.S. in Civil Engineering</p>
 </div>
 <nav class="personal-links" aria-label="Contact and research profiles">
 <a href="mailto:ddongac@connect.ust.hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>

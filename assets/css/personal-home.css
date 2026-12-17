@@ -194,6 +194,14 @@ h2,
   color: var(--personal-ink);
   font-weight: 600;
 }
+.personal-education strong span {
+  white-space: nowrap;
+}
+.personal-education strong img {
+  display: inline-block;
+  margin-left: 0.35em;
+  vertical-align: middle;
+}
 .personal-links {
   display: flex;
   flex-wrap: wrap;
@@ -919,6 +927,12 @@ footer.sticky-bottom {
   }
 }
 @media (max-width: 360px) {
+  .personal-education {
+    gap: 0.25rem;
+  }
+  .personal-education strong img {
+    margin-left: 0.2em;
+  }
   #navbar .pixel-raccoon {
     width: 44px;
     margin-left: 0;
