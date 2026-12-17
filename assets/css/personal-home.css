@@ -158,6 +158,14 @@ h2 {
   font-weight: 500;
   margin: 0 0 0.85rem;
 }
+.research-role a {
+  white-space: nowrap;
+}
+.research-role img {
+  display: inline-block;
+  margin-left: 0.32em;
+  vertical-align: -0.22em;
+}
 .research-summary {
   color: var(--personal-muted);
   font-size: 1.08rem;
