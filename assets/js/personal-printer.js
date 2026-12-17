@@ -600,11 +600,7 @@
         "As the metal cools, gaps remain where the thin struts failed to fuse.",
         "The lattice springs up, but the broken struts stay disconnected.",
       ],
-      normal: [
-        "The raccoon’s visor focuses a laser on the metal powder, melting one layer at a time.",
-        "The supports restrict shrinkage as the metal cools, leaving residual stress in the print.",
-        "",
-      ],
+      normal: ["", "The supports restrict shrinkage as the metal cools, leaving residual stress in the print.", ""],
       high: [
         "The struts are melting and dripping into the openings. Lower the power or fly faster.",
         "Molten metal sags into the openings and solidifies, closing some of the cells.",
@@ -616,7 +612,7 @@
         "The lattice springs up with both incomplete seams and heat damage still visible.",
       ],
     }[stage === 0 ? mode : defects.size > 1 ? "mixed" : defects.values().next().value || "normal"];
-    if (status.textContent !== labels[stage]) {
+    if (stages[stage].getAttribute("aria-pressed") !== "true" || status.textContent !== labels[stage]) {
       status.textContent = labels[stage];
       canvas.setAttribute(
         "aria-label",
