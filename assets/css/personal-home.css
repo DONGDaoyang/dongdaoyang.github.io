@@ -140,13 +140,11 @@ h2,
   padding: 3rem 0 4.5rem;
 }
 .personal-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
+  margin-bottom: 1rem;
   color: var(--personal-accent);
-  font: 500 1.14rem/1.6 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
+  font: 600 1.14rem/1.6 var(--display);
+  letter-spacing: normal;
+  text-wrap: balance;
 }
 .research-lead h1 {
   font: 400 min(8.25vw, 7rem)/1.08 var(--name);
@@ -425,9 +423,6 @@ body :is(button, a):focus-visible {
   color: var(--personal-muted);
   margin: 0;
 }
-.personal-kicker {
-  margin-bottom: 1rem;
-}
 .research-publication {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -455,6 +450,14 @@ body :is(button, a):focus-visible {
 
 .personal-paper h3 a {
   color: inherit;
+}
+.first-author-raccoon {
+  display: inline-block;
+  width: 1.34em;
+  height: auto;
+  margin-right: 0.3em;
+  vertical-align: -0.2em;
+  image-rendering: pixelated;
 }
 
 .personal-authors,
@@ -569,6 +572,11 @@ body :is(button, a):focus-visible {
   .case-figures img {
     height: auto;
     max-height: 320px;
+  }
+}
+@media (max-width: 500px) {
+  .personal-kicker span {
+    display: none;
   }
 }
 footer.sticky-bottom {
