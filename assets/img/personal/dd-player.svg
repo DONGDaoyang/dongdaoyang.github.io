@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <title>Table tennis player in a red headband</title>
+  <defs>
+    <linearGradient id="court" x2="0" y2="1">
+      <stop stop-color="#ffe98a"/>
+      <stop offset="1" stop-color="#ff8832"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#court)" d="M14 3h18v3h5v4h4v6h3v17h-4v6h-6v4H12v-3H7v-5H3v-6H1V16h3v-6h4V6h6z"/>
+  <!-- Blue jersey with white shoulder stripes -->
+  <path fill="#161a31" d="M12 31h17v3h5v3h4v4h2v7H1v-7h2v-4h4v-3h5z"/>
+  <path fill="#2754af" d="M5 39h5v-3h20v3h5v7H4v-5h1z"/>
+  <path fill="#6acafa" d="M5 40h3v6H4v-4h1zm26 0h4v6h-4z"/>
+  <path fill="#fffdf3" d="M5 39h3v-3h5v3h-3v3H5zm22-3h5v3h3v3h-5v-3h-3zM13 35h14v3h-3v2h-2v2h-4v-2h-2v-2h-3z"/>
+  <path fill="#f58b51" d="M16 32h8v5h-2v2h-4v-2h-2z"/>
+  <!-- Hair, face and fringe -->
+  <path fill="#23192b" d="M4 22V10h2V6h4V4h4V1h6v2h4V1h5v3h4v3h3v15h2v6h-4v2h-4v2h-4v2H14v-2h-4v-2H6v-2H2v-6z"/>
+  <path fill="#57303a" d="M6 12V8h5V6h6V4h2v4h4V6h5V4h2v4h4v5z"/>
+  <path fill="#9e533a" d="M9 9h3V7h5v2h-3v2H9zm16-3h3v3h-3z"/>
+  <path fill="#ff965f" d="M4 23h4v4H4zm28 0h4v4h-4zM7 14h26v13h-3v2h-3v2h-3v1h-8v-1h-3v-2h-3v-2H7z"/>
+  <path fill="#ffd198" d="M9 16h22v5h2v5h-2v2h-3v2h-4v2h-8v-2h-4v-2H9v-2H7v-5h2z"/>
+  <path fill="#43222a" d="M5 12h30v10h-3v-4h-3v-2h-4v2h-3v-3h-3v2h-3v2h-3v-3h-3v2H8v4H5z"/>
+  <path fill="#291628" d="M11 20h5v6h-5zm13 0h5v6h-5z"/>
+  <path fill="#a9572b" d="M12 24h3v2h-3zm13 0h3v2h-3z"/>
+  <path fill="#fffce9" d="M12 20h3v3h-3zm13 0h3v3h-3z"/>
+  <path fill="#ff8077" d="M8 26h6v2H8zm18 0h6v2h-6z"/>
+  <path fill="#723027" d="M17 26h2v1h2v-1h2v2h-1v1h-4v-1h-1z"/>
+  <!-- Tied headband -->
+  <path fill="#81203a" d="M0 8h4v3h32v6H6v3H3v2H0v-6h2v-2H0z"/>
+  <path fill="#ff3930" d="M1 9h2v3h3v-1h28v4H5v3H1v-2h2v-3H1z"/>
+  <path fill="#ffa780" d="M7 11h21v1H7z"/>
+  <path fill="#fff5db" d="M18 11h3v3h-3zm5 0h2v3h-2z"/>
+  <!-- Ball and one continuous paddle, gripped at the neck -->
+  <path fill="#386090" d="M40 5h5v2h2v5h-2v2h-5v-2h-2V7h2z"/>
+  <path fill="#ffffff" d="M40 6h5v2h1v3h-2v1h-4v-2h-1V8h1z"/>
+  <path fill="#24162a" d="M37 17h7v2h2v3h2v10h-2v3h-3v2h-5v4h-2v5h-2v2h-7v-5h2v-5h2v-5h-1V22h2v-3h5z"/>
+  <path fill="#ffb66c" d="M33 32h6v4h-3v6h-3v4h-4v-3h2v-5h2z"/>
+  <path fill="#b12036" d="M36 19h7v2h2v3h1v7h-2v2h-3v2h-6v-2h-3v-9h1v-3h3z"/>
+  <path fill="#ff3c32" d="M36 19h6v2h2v8h-2v3h-8v-2h-2v-7h2v-2h2z"/>
+  <path fill="#ff9976" d="M34 23h2v-2h4v2h-3v3h-3z"/>
+  <path fill="#24162a" d="M25 39h3v-2h7v2h2v5h-3v2h-9z"/>
+  <path fill="#ff995d" d="M27 40h3v-1h5v4h-3v1h-5z"/>
+  <path fill="#ffd198" d="M27 40h6v2h-6z"/>
+</svg>

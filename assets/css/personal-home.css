@@ -64,12 +64,18 @@ body .container,
   font: 400 1.3125rem/1 var(--name);
   letter-spacing: normal;
   padding: 0 0 0 58px;
-  background: url("../img/personal/dd.svg?v=smile") left center / 48px no-repeat;
+  background: url("../img/personal/dd.svg?v=stars") left center / 48px no-repeat;
   line-height: 48px;
   white-space: nowrap;
 }
 #navbar .navbar-brand span {
   font-weight: 400 !important;
+}
+body:has(.personal-publications) #navbar .navbar-brand {
+  background-image: url("../img/personal/dd-player.svg");
+}
+body:has(.personal-project) #navbar .navbar-brand {
+  background-image: url("../img/personal/dd-keyboard.svg");
 }
 #navbar .container:not(:has(.navbar-brand))::before {
   content: "Daoyang Dong";
@@ -388,6 +394,56 @@ body :is(button, a):focus-visible {
   color: var(--personal-muted);
   text-wrap: balance;
 }
+.research-awards {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--personal-line);
+}
+.research-awards h2,
+.award-result h3 {
+  margin: 0 0 0.45rem;
+  font: 600 1.65rem/1.25 var(--display);
+  letter-spacing: -0.02em;
+}
+.research-awards a {
+  color: var(--personal-accent);
+}
+.research-awards p {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: var(--personal-muted);
+  text-wrap: balance;
+}
+.research-awards > :first-child {
+  position: relative;
+  padding-left: 4rem;
+}
+.research-awards > :first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  background: url("../img/personal/trophy.svg") center/contain no-repeat;
+}
+@media (max-width: 1000px) {
+  .research-awards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .research-awards > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .research-awards {
+    grid-template-columns: 1fr;
+    padding: 2rem 0;
+  }
+}
 .research-focus {
   padding: 2.25rem 0 3.75rem;
   border-top: 1px solid var(--personal-line);
@@ -463,7 +519,6 @@ body :is(button, a):focus-visible {
 }
 .coauthor-raccoon {
   filter: grayscale(1);
-  vertical-align: -0.32em;
 }
 
 .personal-authors,
@@ -475,6 +530,7 @@ body :is(button, a):focus-visible {
   line-height: 1.55;
 }
 
+.research-awards p span,
 .personal-authors > * {
   white-space: nowrap;
 }
