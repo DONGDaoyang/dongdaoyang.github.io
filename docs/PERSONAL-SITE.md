@@ -37,7 +37,7 @@ The [mechanical metamaterial paper](https://doi.org/10.1016/j.ijmecsci.2026.1118
 
 The Software page uses the AM-Bench 2018-1 cantilever figures from the RSHub archive in `assets/img/cases/cantilever/`, with the original PDFs in `assets/pdf/cases/cantilever/`. The uplift values are the first `post_cut_uz_mm` samples in `assets/data/cases/cantilever/warpage-{25,50}-layer.csv`. The personal portrait is excluded from the Jekyll build.
 
-The navbar and favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`.
+The navbar and favicon use the front-facing pixel cowboy in `assets/img/personal/dd.svg`. The name in the navbar and homepage heading uses `assets/fonts/personal/DaoyangPixel.ttf`, a custom pixel font limited to the letters in “Daoyang Dong”.
 
 DM Sans is self-hosted from the [Google Fonts repository](https://github.com/google/fonts), under `ofl/dmsans`. Its SIL Open Font License file is retained beside the font in `assets/fonts/personal/`. No Google Fonts network request is needed.
 

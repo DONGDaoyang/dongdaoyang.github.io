@@ -11,7 +11,6 @@ nav: false
 
 <section class="research-opening" aria-labelledby="research-title">
 <div class="research-lead">
-<p class="discipline">Computational mechanics</p>
 <h1 id="research-title">Daoyang <span>Dong</span></h1>
 <p class="research-role">PhD student at <a href="https://hkust.edu.hk/">HKUST</a></p>
 <p class="research-summary">I study how heating and cooling affect <strong>3D-printed metal parts</strong>. I use differentiable simulation and optimization to predict residual stress and distortion.</p>
@@ -23,7 +22,6 @@ nav: false
 </div>
 <div class="printer" role="group" aria-label="Metal additive manufacturing demonstration" hidden>
 <div class="print-view">
-<div class="view-title">Metamaterial</div>
 <canvas width="480" height="336" role="img" aria-label="Laser building a planar mechanical metamaterial"></canvas>
 </div>
 <div class="printer-controls">

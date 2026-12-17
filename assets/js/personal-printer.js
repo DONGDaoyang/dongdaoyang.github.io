@@ -10,14 +10,15 @@
   const status = printer.querySelector(".printer-label");
   const stages = [...printer.querySelectorAll(".stages button")];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const meltEnd = 6500,
-    coolEnd = 9200,
+  const initialFraction = 0.5,
+    meltEnd = 6500 * (1 - initialFraction),
+    coolEnd = meltEnd + 2700,
     cutEnd = coolEnd + 700,
     dropStart = coolEnd,
     launchTime = cutEnd + 110,
     catchTime = launchTime + 800,
     end = catchTime + 1050;
-  const keyframes = [6120, 7380, end];
+  const keyframes = [0, meltEnd + 880, end];
   let time = keyframes[0],
     playing = false,
     paused = false,
@@ -197,9 +198,9 @@
     }
   }
   function build() {
-    const surface = Math.round((gauge - 1) * (1 - clamp(time / meltEnd)));
+    const surface = Math.round(gauge * (1 - initialFraction) * (1 - clamp(time / meltEnd)));
     const row = rows[surface];
-    const x = row[Math.round((row.length - 1) * (0.5 - 0.5 * Math.cos(time / 126)))];
+    const x = row[Math.round((row.length - 1) * (0.5 + 0.5 * Math.sin(time / 126)))];
     const heat = 1 - clamp((time - meltEnd) / (coolEnd - meltEnd));
     ctx.save();
     ctx.translate(left, top);

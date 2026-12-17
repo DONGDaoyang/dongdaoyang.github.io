@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Daoyang Pixel";
+  src: url("../fonts/personal/DaoyangPixel.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
   --personal-accent: #79b9ff;
   --personal-muted: #a1b2c6;
@@ -7,6 +12,7 @@
   --personal-ink: #f3f6ff;
   --grid: #729ac80a;
   --halo: #21589042;
+  --name: "Daoyang Pixel", "DM Sans", sans-serif;
   --display: "DM Sans", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -55,15 +61,15 @@ body .container,
 }
 #navbar .navbar-brand,
 #navbar .container:not(:has(.navbar-brand))::before {
-  font: 650 1.2rem/1 var(--display);
-  letter-spacing: -0.025em;
+  font: 400 1.3125rem/1 var(--name);
+  letter-spacing: normal;
   padding: 0 0 0 52px;
   background: url("../img/personal/dd.svg") left center / 42px no-repeat;
   line-height: 40px;
   white-space: nowrap;
 }
 #navbar .navbar-brand span {
-  font-weight: 650 !important;
+  font-weight: 400 !important;
 }
 #navbar .container:not(:has(.navbar-brand))::before {
   content: "Daoyang Dong";
@@ -133,9 +139,7 @@ h2,
   gap: 2%;
   padding: 3rem 0 4.5rem;
 }
-.discipline,
-.personal-kicker,
-.view-title {
+.personal-kicker {
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -144,21 +148,10 @@ h2,
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
-.discipline {
-  margin-bottom: 1.2rem;
-}
-.discipline::before {
-  content: "";
-  width: 30px;
-  height: 2px;
-  background: #ff9638;
-}
 .research-lead h1 {
-  font-size: clamp(4.5rem, 7.4vw, 6.6rem);
-  line-height: 0.98;
+  font: 400 min(8.25vw, 7rem)/1.08 var(--name);
+  letter-spacing: normal;
   margin: 0 0 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
 }
 .research-lead h1 span {
   display: block;
@@ -227,13 +220,6 @@ body :is(button, a):focus-visible {
     radial-gradient(ellipse at center, var(--halo), transparent 73%);
   mask-image: radial-gradient(ellipse, black 52%, transparent 82%);
 }
-.view-title {
-  position: absolute;
-  top: 4%;
-  left: 5%;
-  font-size: 0.67rem;
-  color: var(--personal-muted);
-}
 .printer canvas {
   image-rendering: pixelated;
   display: block;
@@ -257,26 +243,17 @@ body :is(button, a):focus-visible {
   display: flex;
   align-items: center;
   gap: 1.45rem;
-  counter-reset: phase;
 }
 .stages button {
-  counter-increment: phase;
   min-height: 42px;
   font: 550 0.91rem/1 var(--display);
-}
-.stages button::before {
-  content: "0" counter(phase);
-  font: 400 0.7rem/1 var(--mono);
-  margin-right: 0.4rem;
-  opacity: 0.8;
 }
 .stages button[aria-pressed="true"],
 .stages button:hover {
   color: var(--personal-ink);
 }
-.stages button[aria-pressed="true"]::before {
-  color: #ff9d43;
-  opacity: 1;
+.stages button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #ff9d43;
 }
 .printer .print-action {
   display: flex;
@@ -536,12 +513,6 @@ footer.sticky-bottom {
   .stages {
     gap: 1rem;
   }
-  .stages button::before {
-    display: none;
-  }
-  .stages button[aria-pressed="true"] {
-    box-shadow: inset 0 -2px #ff9d43;
-  }
   .printer .print-action {
     width: 124px;
   }
@@ -553,7 +524,7 @@ footer.sticky-bottom {
   }
   #navbar .container:not(:has(.navbar-brand))::before,
   #navbar .navbar-brand {
-    font-size: 1rem;
+    font-size: 1.125rem;
     padding-left: 41px;
     background-size: 34px;
   }
@@ -573,7 +544,7 @@ footer.sticky-bottom {
     padding: 2.3rem 0;
   }
   .research-lead h1 {
-    font-size: clamp(2.45rem, 11.6vw, 4.7rem);
+    font-size: min(12.3vw, 4.7rem);
     margin-bottom: 0.95rem;
   }
   .research-lead h1 span {
@@ -581,10 +552,6 @@ footer.sticky-bottom {
   }
   .research-summary {
     max-width: none;
-  }
-  .discipline {
-    font-size: 0.67rem;
-    margin-bottom: 0.8rem;
   }
   .research-role {
     margin-bottom: 0.45rem;
@@ -621,9 +588,6 @@ footer.sticky-bottom {
   }
   h2 {
     font-size: 1.65rem;
-  }
-  .view-title {
-    font-size: 0.56rem;
   }
 }
 @media (max-width: 575px) {
