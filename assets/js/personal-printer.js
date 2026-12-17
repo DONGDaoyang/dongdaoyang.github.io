@@ -579,7 +579,7 @@
       normal: [
         "The raccoon’s visor focuses a laser on the metal powder, melting one layer at a time.",
         "The supports restrict shrinkage as the metal cools, leaving residual stress in the print.",
-        "Removing supports redistributes residual stress. The bend is exaggerated to bounce the ball.",
+        "",
       ],
       high: [
         "The struts are melting and dripping into the openings. Lower the power or fly faster.",
