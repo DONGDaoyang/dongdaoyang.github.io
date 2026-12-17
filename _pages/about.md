@@ -63,29 +63,6 @@ nav: false
 <script src="{{ '/assets/js/personal-printer.js' | relative_url | bust_file_cache }}" defer></script>
 </section>
 
-{% for award in site.data.personal_awards %}
-
-<section class="research-awards" aria-labelledby="award-{{ forloop.index }}">
-<div>
-<h2 id="award-{{ forloop.index }}"><a href="{{ award.url }}">{{ award.event | escape }} ↗</a></h2>
-<p>{% for member in award.team %}<span>{{ member | escape }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-</div>
-{% for result in award.results %}
-<div class="award-result">
-<h3>
-{% if award.team.first == 'Daoyang Dong' %}
-<canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First listed on the team" title="First listed on the team"></canvas>
-{%- elsif award.team contains 'Daoyang Dong' %}
-<canvas class="coauthor-raccoon" width="25" height="21" role="img" aria-label="Team member" title="Team member"></canvas>
-{%- endif -%}
-{{ result.place | escape }}
-</h3>
-<p>{{ result.category | escape }}</p>
-</div>
-{% endfor %}
-</section>
-{% endfor %}
-
 <section class="research-focus" aria-labelledby="research-focus-title">
 <h2 id="research-focus-title">Research focus</h2>
 <div class="research-questions">
@@ -117,6 +94,30 @@ nav: false
 <p class="personal-venue"><em>{{ paper.journal }}</em>, {{ paper.year }}.</p>
 {% endif %}
 </article>
+{% endfor %}
+</div>
+</section>
+
+<section id="awards" class="research-awards" aria-labelledby="awards-title">
+<div class="section-label"><h2 id="awards-title">Awards <img src="{{ '/assets/img/personal/trophy.svg' | relative_url }}" width="40" height="40" alt=""></h2></div>
+<div>
+{% for award in site.data.personal_awards %}
+{% for result in award.results %}
+
+<article class="award-result">
+<h3>
+{% if award.team.first == 'Daoyang Dong' %}
+<canvas class="first-author-raccoon" width="25" height="21" role="img" aria-label="First listed on the team" title="First listed on the team"></canvas>
+{%- elsif award.team contains 'Daoyang Dong' %}
+<canvas class="coauthor-raccoon" width="25" height="21" role="img" aria-label="Team member" title="Team member"></canvas>
+{%- endif -%}
+{{ result.place | escape }} · {{ result.category | escape }}
+</h3>
+<p class="personal-authors">{% for member in award.team %}{% if member == 'Daoyang Dong' %}<strong>{{ member }}</strong>{% else %}<span>{{ member | escape }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+<p class="personal-venue"><em>{{ award.event | escape }}</em> <a href="{{ award.url }}">Results ↗</a></p>
+<p class="award-description">{{ result.description | escape }}</p>
+</article>
+{% endfor %}
 {% endfor %}
 </div>
 </section>

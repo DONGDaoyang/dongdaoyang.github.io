@@ -4,8 +4,16 @@
     "url": "https://www.nist.gov/ambench/am-bench-2025-challenge-submissions-and-awards",
     "team": ["Daoyang Dong", "Shuheng Liao", "Tianju Xue"],
     "results": [
-      { "place": "1st place", "category": "Baseplate deflection prediction" },
-      { "place": "2nd place", "category": "Residual elastic strain prediction" }
+      {
+        "place": "1st place",
+        "category": "Baseplate deflection prediction",
+        "description": "We predicted how much the baseplate would bend after laser hot-wire deposition of Alloy 718."
+      },
+      {
+        "place": "2nd place",
+        "category": "Residual elastic strain prediction",
+        "description": "We predicted the elastic strains remaining in printed Alloy 718 parts for comparison with synchrotron X-ray diffraction measurements."
+      }
     ]
   }
 ]
